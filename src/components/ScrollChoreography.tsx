@@ -180,19 +180,44 @@ export function ScrollChoreography() {
         });
       });
 
-      /* 10. Marquee: infinite scroll of the stack, paused for reduced motion. */
+      /* 10. Marquee: scroll-velocity driven. Speeds up, reverses with scroll direction,
+       * idles slowly at rest. Paused entirely for reduced motion (the whole effect is off
+       * in that path). */
       const marquee = document.querySelector<HTMLElement>("[data-anim='marquee']");
       if (marquee) {
         const inner = marquee.firstElementChild as HTMLElement | null;
         if (inner) {
-          const loop = gsap.to(inner, {
-            xPercent: -50,
-            duration: 24,
-            ease: "none",
-            repeat: -1,
-          });
-          marquee.addEventListener("pointerenter", () => loop.pause());
-          marquee.addEventListener("pointerleave", () => loop.play());
+          const halve = inner.getBoundingClientRect().width / 2;
+          let x = 0;
+          let lastScroll = window.scrollY;
+          let momentum = 0; // eased scroll velocity, decays back to the idle drift
+          const base = 0.6; // idle drift, px/frame
+          const max = 14; // px/frame cap
+
+          const ticker = () => {
+            const scrollY = window.scrollY;
+            const delta = scrollY - lastScroll;
+            lastScroll = scrollY;
+            // Ease toward the current scroll delta so speed ramps smoothly, then decays.
+            const target = Math.max(-max, Math.min(max, delta * 0.9));
+            momentum += (target - momentum) * 0.16;
+            if (Math.abs(momentum) < 0.05) momentum = 0;
+            // Scroll down (positive delta) speeds the leftward drift; scroll up reverses it.
+            const speed = base + momentum;
+            x -= speed;
+            // Wrap at half the doubled track so the loop is seamless.
+            if (x <= -halve) x += halve;
+            if (x > 0) x -= halve;
+            gsap.set(inner, { x });
+          };
+          gsap.ticker.add(ticker);
+
+          marquee.addEventListener("pointerenter", () => gsap.ticker.remove(ticker));
+          marquee.addEventListener("pointerleave", () => gsap.ticker.add(ticker));
+
+          (marquee as HTMLElement & { __cleanup?: () => void }).__cleanup = () => {
+            gsap.ticker.remove(ticker);
+          };
         }
       }
     });
@@ -211,6 +236,7 @@ export function ScrollChoreography() {
       document.querySelectorAll<HTMLElement>("[data-anim='magnetic']").forEach((el) => {
         (el as HTMLElement & { __cleanup?: () => void }).__cleanup?.();
       });
+      (document.querySelector("[data-anim='marquee']") as HTMLElement & { __cleanup?: () => void })?.__cleanup?.();
       ctx.revert();
     };
   }, []);

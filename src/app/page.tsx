@@ -219,7 +219,7 @@ export default function Home() {
         {/* 4b. Stack marquee — a continuous band of the tools used in production. */}
         <div className={styles.marquee} data-anim="marquee" aria-hidden="true">
           <div className={styles.marqueeTrack}>
-            {[...STACK, ...STACK].map((s, i) => (
+            {[...STACK, ...STACK, ...STACK, ...STACK].map((s, i) => (
               <span key={`${s}-${i}`} className={styles.marqueeItem}>
                 {s}
                 <span className={styles.marqueeDot}>.</span>

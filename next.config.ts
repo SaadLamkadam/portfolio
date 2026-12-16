@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// React's dev-mode debugging needs eval(); production never does. Keep prod strict.
+const isDev = process.env.NODE_ENV !== "production";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -28,7 +31,8 @@ const nextConfig: NextConfig = {
             value: [
               "default-src 'self'",
               // Next.js inlines its hydration bootstrap; JSON-LD is data, not script.
-              "script-src 'self' 'unsafe-inline'",
+              // Dev adds 'unsafe-eval' for React's dev-mode callstack tooling only.
+              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob:",
               "font-src 'self'",
