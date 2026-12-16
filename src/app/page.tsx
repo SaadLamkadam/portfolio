@@ -152,7 +152,7 @@ export default function Home() {
             <div className={styles.heroFigureMedia}>
               <SignalObject />
               <Image
-                src="/saad_lamkadam_portrait.png"
+                src="/saad_lamkadam_portrait.avif"
                 alt="Portrait of Saad Lamkadam"
                 width={800}
                 height={800}

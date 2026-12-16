@@ -36,7 +36,7 @@ const JSON_LD = {
       "email": "mailto:saad.lamkadam@gmail.com",
       "telephone": "+356 9997 1955",
       "url": SITE_URL,
-      "image": `${SITE_URL}/saad_lamkadam_portrait.png`,
+      "image": `${SITE_URL}/assets/og/home.png`,
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Gżira",
