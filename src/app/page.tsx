@@ -15,12 +15,12 @@ const DOSSIERS: Dossier[] = [
     id: "reach",
     title: "REACH IoT telemetry pipeline",
     when: "2023 – 2025 · EU-funded, Sens Innovation / Llobeno",
-    text: "Backend, schema and live sensor-stream processing for hotel energy systems across Europe.",
+    text: "Backend, schema and live sensor data for hotel energy systems across Europe.",
     stack: "ASP.NET Core, SQL Server, REST APIs, GDPR hardening",
     schematic: { title: "REACH telemetry path", nodes: ["Hotel sensors", "Stream proc.", "ASP.NET API", "SQL Server", "Alerts"] },
     details: [
-      "Designed the backend architecture and database schema for the EU-funded REACH project.",
-      "Processed live sensor streams from hospitality sites, running 24/7.",
+      "Designed the backend and database schema for the EU-funded REACH project.",
+      "Processed live sensor data from hotel sites, running 24/7.",
       "Automated alerting cut manual work by 75% and lifted uptime by 28%.",
       "Strict GDPR compliance across stored telemetry.",
     ],
@@ -29,7 +29,7 @@ const DOSSIERS: Dossier[] = [
     id: "prezzreali",
     title: "PrezzReali.mt retail intelligence",
     when: "2024 · Distributed scraping",
-    text: "Automated price monitoring across Maltese retail portals, so shoppers compare real shelf prices.",
+    text: "Automated price monitoring across Maltese shops, so shoppers compare real shelf prices.",
     stack: "Node.js, Puppeteer, PostgreSQL, Redis",
     schematic: { title: "PrezzReali data path", nodes: ["Retail portals", "Session pool", "Workers", "Consensus", "PostgreSQL"], gate: 3 },
     details: [
@@ -46,25 +46,25 @@ const EXPERIENCE = [
     years: "2023–25",
     role: "Full-stack developer & IoT engineer",
     org: "Sens Innovation Ltd / Llobeno Ltd · Gżira",
-    text: "Ran IoT energy pipelines 24/7 across hospitality sites on ASP.NET, SQL Server and REST APIs. Led the EU-funded REACH project: backend architecture, schema and live sensor processing under GDPR.",
+    text: "Ran IoT energy pipelines 24/7 across hotel sites. Stack: ASP.NET, SQL Server and REST APIs. Led the EU-funded REACH project: backend design, schema and live sensor data under GDPR.",
   },
   {
     years: "2022–23",
     role: "Digital developer & automation specialist",
     org: "Office of the Prime Minister, Servizz.gov · Valletta",
-    text: "Built citizen digital services across Malta and Gozo. Automated cross-ministry approvals with Power Automate and Power Apps. Worked with the Treasury (CFR) and MITA on auditable data fixes.",
+    text: "Built citizen services across Malta and Gozo. Automated approvals with Power Automate and Power Apps. Worked with Treasury (CFR) and MITA on auditable data fixes.",
   },
   {
     years: "2020–21",
     role: "Full-stack software engineer",
     org: "Avantech Software Ltd (Canon) · San Ġwann",
-    text: "Built C# and .NET Web API applications for banking and wealth-management clients. Integrated the Identity Malta Public Registry through the Therefore API.",
+    text: "Built C# and .NET Web API apps for banks and wealth clients. Integrated the Identity Malta Public Registry through the Therefore API.",
   },
   {
     years: "2019–20",
     role: "Full-stack developer",
     org: "Metallform Malta Ltd · Ħal Far",
-    text: "Built medical-device QA software and internal portals in C# and WinForms. Automated payroll cheque printing for 1,400+ employees across three warehouses.",
+    text: "Built medical-device QA software and internal portals in C# and WinForms. Automated payroll printing for 1,400+ staff across three warehouses.",
   },
 ];
 
@@ -222,7 +222,7 @@ export default function Home() {
             {[...STACK, ...STACK].map((s, i) => (
               <span key={`${s}-${i}`} className={styles.marqueeItem}>
                 {s}
-                <span className={styles.marqueeDot}>·</span>
+                <span className={styles.marqueeDot}>.</span>
               </span>
             ))}
           </div>

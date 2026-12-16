@@ -144,6 +144,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${archivo.variable} ${plexMono.variable}`}>
+      <head>
+        {/* Critical a11y rules inlined so they apply before the external CSS loads:
+         * a visible focus ring and a reduced-motion fallback for every animated element. */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              ":focus-visible{outline:2px solid #0057ff;outline-offset:2px}" +
+              "@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.signature-cursor,.signal-object{display:none!important}}",
+          }}
+        />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
