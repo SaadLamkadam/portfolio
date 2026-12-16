@@ -113,12 +113,12 @@ def evaluate_order(intent: OrderIntent, thresholds: RiskThresholds) -> tuple[boo
 
           <footer className={styles.dossierFooter}>
             <a
-              href="https://github.com/saad-lamkadam"
+              href="https://github.com/SaadLamkadam"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.ctaButton}
             >
-              <span>Read the ClawQuant source on GitHub</span>
+              <span>See GitHub profile</span>
               <ExternalLink size={14} aria-hidden="true" />
             </a>
           </footer>

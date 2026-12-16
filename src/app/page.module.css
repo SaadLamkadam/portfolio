@@ -195,6 +195,19 @@
   max-width: 65ch;
   font-size: var(--type-body);
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+/* The number is the headline of the row; the label above it is the claim. */
+.ledgerValue {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .source {
@@ -311,7 +324,7 @@
   color: var(--color-muted);
 }
 
-/* ---------- 5. Results: inverted band ---------- */
+/* ---------- 5. Take-it-with-you band: CV, GitHub, contact ---------- */
 .results {
   background: var(--color-band-bg);
   color: var(--color-band-fg);
@@ -322,40 +335,49 @@
   color: var(--color-band-fg);
 }
 
-.resultLedger {
+.takeAway {
   max-width: var(--max-width);
   margin: 0 auto;
   padding-inline: var(--gutter);
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
+  border-top: 1px solid var(--color-band-rule);
 }
 
-.resultRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  gap: var(--space-md);
-  padding-block: var(--space-sm);
+.takeAwayLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
   border-bottom: 1px solid var(--color-band-rule);
+  color: var(--color-band-fg);
+  text-decoration: none;
+  transition: color var(--dur-base) var(--ease-standard);
 }
 
-.resultRow dt {
+.takeAwayLink + .takeAwayLink {
+  padding-left: var(--space-sm);
+  border-left: 1px solid var(--color-band-rule);
+}
+
+.takeAwayLink:hover {
+  color: var(--color-band-accent);
+}
+
+.takeAwayValue {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
-.resultRow dd {
-  margin: 0;
-  align-self: center;
+.takeAwayLabel {
   font-size: var(--type-body);
   line-height: 1.5;
-  max-width: 65ch;
-  color: var(--color-band-fg);
-}
-
-.results .source {
+  max-width: 34ch;
   color: var(--color-band-muted);
 }
 
@@ -606,10 +628,18 @@
     padding-top: var(--space-sm);
   }
 
-  .ledgerRow,
-  .resultRow {
+  .ledgerRow {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2xs);
+  }
+
+  .takeAway {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .takeAwayLink + .takeAwayLink {
+    padding-left: 0;
+    border-left: 0;
   }
 
   .certs {

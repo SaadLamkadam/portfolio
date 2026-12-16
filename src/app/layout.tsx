@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // High-Contrast Monochrome type pair: Archivo for display + body (OFL-1.1, self-hosted by next/font),
@@ -20,8 +21,92 @@ const plexMono = IBM_Plex_Mono({
 
 const TITLE = "Saad Lamkadam — Software & AI Systems Engineer";
 const DESCRIPTION =
-  "Saad (Jake) Lamkadam, software and AI systems engineer in Gżira, Malta: 7+ years of IoT telemetry pipelines, government automation for the Office of the Prime Minister, and a 24/7 algorithmic trading engine.";
+  "Saad Lamkadam: full-stack and IoT engineer in Malta. 7 years of hospital-grade telemetry, government automation and trading systems.";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://saadlamkadam.vercel.app";
+
+// Structured data: Person + Organization for rich results and entity clarity.
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      "name": "Saad (Jake) Lamkadam",
+      "jobTitle": "Software & AI Systems Engineer",
+      "email": "mailto:saad.lamkadam@gmail.com",
+      "telephone": "+356 9997 1955",
+      "url": SITE_URL,
+      "image": `${SITE_URL}/saad_lamkadam_portrait.png`,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gżira",
+        "addressCountry": "MT",
+      },
+      "knowsLanguage": ["en", "mt", "it", "fr", "ar"],
+      "sameAs": [
+        "https://github.com/SaadLamkadam",
+        "https://credly.com/users/saad-lamkadam",
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of the People",
+      },
+      "hasCredential": [
+        "IBM AI Developer & Data Science Professional",
+        "Google Project Management Professional",
+        "Google IT Support Professional Certificate",
+        "Microsoft Power Platform & RPA Automation",
+        "GDPR for Data Protection Officers",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      "url": SITE_URL,
+      "name": TITLE,
+      "inLanguage": "en",
+      "publisher": { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      "name": "Saad Lamkadam",
+      "url": SITE_URL,
+      "founder": { "@id": `${SITE_URL}/#person` },
+      "sameAs": ["https://github.com/SaadLamkadam"],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What roles is Saad Lamkadam available for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Senior full-stack and IoT engineering roles, architecture reviews and consulting. Based in Gżira, Malta, with unrestricted EU/EEA work rights.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "How many years of experience does Saad Lamkadam have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Seven years across IoT telemetry, government automation and trading systems, including the EU-funded REACH project and a 24/7 algorithmic trading engine.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "How can I contact Saad Lamkadam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email saad.lamkadam@gmail.com or call +356 9997 1955. Replies within two working days.",
+          },
+        },
+      ],
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,6 +149,11 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <Analytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
       </body>
     </html>
   );

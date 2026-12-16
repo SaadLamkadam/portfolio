@@ -54,13 +54,13 @@ const EXPERIENCE = [
   },
   {
     years: "2020–21",
-    role: "Junior full-stack software engineer",
+    role: "Full-stack software engineer",
     org: "Avantech Software Ltd (Canon) · San Ġwann",
     text: "Built C# and .NET Web API applications for banking and wealth-management clients. Integrated the Identity Malta Public Registry through the Therefore API.",
   },
   {
     years: "2019–20",
-    role: "Junior full-stack developer",
+    role: "Full-stack developer",
     org: "Metallform Malta Ltd · Ħal Far",
     text: "Built medical-device QA software and internal portals in C# and WinForms. Automated payroll cheque printing for 1,400+ employees across three warehouses.",
   },
@@ -79,7 +79,7 @@ const FACTS = [
   { term: "Work rights", value: "EU family member, unrestricted EU/EEA work rights." },
   { term: "Languages", value: "English (C2), Italian (B2), Maltese (B1), French and Arabic (native)." },
   { term: "Primary stack", value: "Python, C# / .NET, TypeScript, FastAPI, PostgreSQL, Docker." },
-  { term: "Disability registration", value: "Jobsplus Reg. No. 10363, permanent (Act 1995)." },
+  { term: "Education", value: "BSc Software Development in progress, UoPeople · 91/180 ECTS, MCAST." },
 ];
 
 const NAV_SECTIONS = [
@@ -113,7 +113,7 @@ export default function Home() {
               Hello, I’m Saad Lamkadam.
             </h1>
             <p className={styles.statement} data-anim="hero">
-              Software and AI systems engineer in Gżira, Malta. Seven years building backends that cannot stop:
+              Senior full-stack and IoT engineer in Gżira, Malta. Seven years building backends that cannot stop:
               hotel energy telemetry, government workflows and a 24/7 trading engine.
             </p>
             <div className={styles.actions} data-anim="hero">
@@ -152,7 +152,9 @@ export default function Home() {
               <div key={r.label} className={styles.ledgerRow} data-anim="row">
                 <dt>{r.label}</dt>
                 <dd>
-                  {r.value}
+                  <span className={styles.ledgerValue} data-count={r.value}>
+                    {r.value}
+                  </span>
                   <span className={styles.source}>Source: {r.source}.</span>
                 </dd>
               </div>
@@ -173,8 +175,8 @@ export default function Home() {
                 sub-second dispatch. Every order passes a risk gate before it reaches the exchange.
               </p>
               <p className={styles.stack}>Python 3.12, FastAPI, AsyncIO, Docker, Bybit UTA</p>
-              <a href="https://github.com/saad-lamkadam" target="_blank" rel="noopener noreferrer" className={styles.darkLink}>
-                Code on GitHub
+              <a href="https://github.com/SaadLamkadam" target="_blank" rel="noopener noreferrer" className={styles.darkLink}>
+                GitHub profile
                 <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             </div>
@@ -194,20 +196,38 @@ export default function Home() {
           <figcaption>— Saad Lamkadam</figcaption>
         </figure>
 
-        {/* 5. Evidence — measured outcomes with source column. */}
+        {/* 5. Quick actions — one click to the PDF, GitHub and the contact details. */}
         <section id="education" className={styles.results} aria-labelledby="results-title">
-          <SectionHead id="results-title">What changed once it shipped</SectionHead>
-          <dl className={styles.resultLedger} data-anim="reveal">
-            {results.map((r) => (
-              <div key={r.label} className={styles.resultRow} data-anim="row">
-                <dt data-count={r.value}>{r.value}</dt>
-                <dd>
-                  {r.label}
-                  <span className={styles.source}>Source: {r.source}.</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <SectionHead id="results-title">Take it with you</SectionHead>
+          <div className={styles.takeAway} data-anim="reveal">
+            <a
+              href="/Saad_Lamkadam_Europass_CV.pdf"
+              download="Saad_Lamkadam_Europass_CV.pdf"
+              className={styles.takeAwayLink}
+            >
+              <span className={styles.takeAwayValue}>CV</span>
+              <span className={styles.takeAwayLabel}>
+                Download the one-page PDF, with the same metrics and dates.
+              </span>
+            </a>
+            <a
+              href="https://github.com/SaadLamkadam"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.takeAwayLink}
+            >
+              <span className={styles.takeAwayValue}>GitHub</span>
+              <span className={styles.takeAwayLabel}>
+                Public repositories and the ClawQuant open-source slice.
+              </span>
+            </a>
+            <a href="#contact" className={styles.takeAwayLink}>
+              <span className={styles.takeAwayValue}>Contact</span>
+              <span className={styles.takeAwayLabel}>
+                Email or call. I reply within two working days.
+              </span>
+            </a>
+          </div>
         </section>
 
         {/* 6. Experience + credentials. */}
@@ -268,13 +288,18 @@ export default function Home() {
           </div>
           <ul className={styles.contactLinks}>
             <li>
-              <a href="https://github.com/saad-lamkadam" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/SaadLamkadam" target="_blank" rel="noopener noreferrer">
                 GitHub
               </a>
             </li>
             <li>
               <a href="https://credly.com/users/saad-lamkadam" target="_blank" rel="noopener noreferrer">
                 Credly
+              </a>
+            </li>
+            <li>
+              <a href="/Saad_Lamkadam_Europass_CV.pdf" download="Saad_Lamkadam_Europass_CV.pdf">
+                CV (PDF)
               </a>
             </li>
           </ul>
@@ -306,7 +331,7 @@ export default function Home() {
             <h2 className={styles.colophonHeading}>Elsewhere</h2>
             <ul>
               <li>
-                <a href="https://github.com/saad-lamkadam" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/SaadLamkadam" target="_blank" rel="noopener noreferrer">
                   GitHub
                 </a>
               </li>
@@ -319,6 +344,9 @@ export default function Home() {
                 <a href="/Saad_Lamkadam_Europass_CV.pdf" download="Saad_Lamkadam_Europass_CV.pdf">
                   CV (PDF)
                 </a>
+              </li>
+              <li>
+                <a href="/privacy">Privacy</a>
               </li>
             </ul>
           </div>
