@@ -33,6 +33,7 @@ export function Dossiers({ items }: { items: Dossier[] }) {
           <motion.article
             key={d.id}
             className={styles.dossier}
+            data-cursor={isOpen ? "Close" : "Open"}
             animate={{ opacity: dimmed ? 0.55 : 1 }}
             transition={{ duration: reduceMotion ? 0 : 0.22 }}
           >

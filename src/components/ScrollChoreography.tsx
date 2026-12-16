@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 
 /**
  * GSAP + ScrollTrigger choreography for the home page.
@@ -20,6 +21,32 @@ export function ScrollChoreography() {
     if (reduce) return;
 
     gsap.registerPlugin(ScrollTrigger);
+
+    // Lenis: momentum-based smooth scroll, driven by GSAP's ticker so ScrollTrigger
+    // and the scroll position stay in sync. Off for touch and reduced motion.
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t: number) => 1 - Math.pow(1 - t, 3),
+      smoothWheel: true,
+      syncTouch: false,
+    });
+    lenis.on("scroll", () => ScrollTrigger.update());
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    // Anchor links: let Lenis handle the jump so the smooth scroll matches the rest.
+    const onAnchor = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      const id = a?.getAttribute("href")?.slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el, { offset: -72, duration: 1.1 });
+      history.replaceState(null, "", `#${id}`);
+    };
+    document.addEventListener("click", onAnchor);
 
     const ctx = gsap.context(() => {
       /* 1. Hero: statement + figure rise in, staggered. */
@@ -142,6 +169,32 @@ export function ScrollChoreography() {
           };
         });
       }
+
+      /* 9. Section headings: clip-path wipe from the left as each enters. */
+      gsap.utils.toArray<HTMLElement>("h2").forEach((h) => {
+        gsap.from(h, {
+          clipPath: "inset(0 100% 0 0)",
+          duration: 0.7,
+          ease: "power3.out",
+          scrollTrigger: { trigger: h, start: "top 88%", once: true },
+        });
+      });
+
+      /* 10. Marquee: infinite scroll of the stack, paused for reduced motion. */
+      const marquee = document.querySelector<HTMLElement>("[data-anim='marquee']");
+      if (marquee) {
+        const inner = marquee.firstElementChild as HTMLElement | null;
+        if (inner) {
+          const loop = gsap.to(inner, {
+            xPercent: -50,
+            duration: 24,
+            ease: "none",
+            repeat: -1,
+          });
+          marquee.addEventListener("pointerenter", () => loop.pause());
+          marquee.addEventListener("pointerleave", () => loop.play());
+        }
+      }
     });
 
     // Refresh after fonts/images settle so trigger positions are correct.
@@ -150,6 +203,9 @@ export function ScrollChoreography() {
     const t = window.setTimeout(refresh, 600);
 
     return () => {
+      document.removeEventListener("click", onAnchor);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
       window.removeEventListener("load", refresh);
       window.clearTimeout(t);
       document.querySelectorAll<HTMLElement>("[data-anim='magnetic']").forEach((el) => {

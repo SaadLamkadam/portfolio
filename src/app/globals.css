@@ -4,7 +4,6 @@
 @import "../../design-system/tokens.css";
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
@@ -115,6 +114,110 @@ details>summary:focus-visible {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/* Signal object — Three.js wireframe canvas around the hero portrait. Fails silently. */
+.signal-object {
+  position: absolute;
+  inset: -18% -14%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-standard);
+}
+
+.signal-object[data-ready="true"] {
+  opacity: 1;
+}
+
+.signal-object canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-object {
+    display: none;
+  }
+}
+
+/* Signature cursor — monochrome ring + dot trailing the pointer. The system cursor stays
+ * visible (bundle rule); this layer only adds affordance. Hidden for touch / reduced motion. */
+.signature-cursor {
+  display: none;
+}
+
+.has-signature-cursor .signature-cursor {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.signature-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform;
+  transition: border-color var(--dur-base) var(--ease-standard),
+    background-color var(--dur-base) var(--ease-standard);
+}
+
+.signature-cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.signature-cursor__label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-canvas);
+  white-space: nowrap;
+}
+
+/* On the ink bands the ring inverts so it stays visible. */
+[data-cursor-band] .signature-cursor__ring {
+  border-color: var(--color-band-fg);
+}
+
+[data-cursor-band] .signature-cursor__label {
+  color: var(--color-band-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature-cursor {
+    display: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .signature-cursor {
+    display: none !important;
+  }
 }
 
 /* Print: ink on white, no dark bands, no decoration. */

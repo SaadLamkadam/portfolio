@@ -5,6 +5,8 @@ import { ProjectInstrument } from "@/components/ProjectInstrument";
 import { Dossiers, type Dossier } from "@/components/Dossiers";
 import { results } from "@/components/VfdReadout";
 import { ScrollChoreography } from "@/components/ScrollChoreography";
+import { SignatureCursor } from "@/components/SignatureCursor";
+import { SignalObject } from "@/components/SignalObject";
 import { ArrowRight, Download, ArrowUpRight } from "lucide-react";
 import styles from "./page.module.css";
 
@@ -88,6 +90,20 @@ const NAV_SECTIONS = [
   { href: "#credentials", label: "Credentials" },
 ];
 
+const STACK = [
+  "Python 3.12",
+  "C# / .NET",
+  "TypeScript",
+  "FastAPI",
+  "ASP.NET Core",
+  "SQL Server",
+  "PostgreSQL",
+  "Docker",
+  "Power Automate",
+  "GDPR",
+  "Bybit UTA",
+];
+
 function SectionHead({ children, id }: { children: React.ReactNode; id: string }) {
   return (
     <div className={styles.sectionHead}>
@@ -102,6 +118,7 @@ export default function Home() {
   return (
     <div id="top" className={styles.page}>
       <span className={styles.scrollRail} data-anim="rail" aria-hidden="true" />
+      <SignatureCursor />
       <Header />
 
       <main id="main" className={styles.main}>
@@ -132,14 +149,17 @@ export default function Home() {
           </div>
 
           <figure className={styles.heroFigure} data-anim="hero">
-            <Image
-              src="/saad_lamkadam_portrait.png"
-              alt="Portrait of Saad Lamkadam"
-              width={800}
-              height={800}
-              priority
-              sizes="(max-width: 860px) 100vw, 40vw"
-            />
+            <div className={styles.heroFigureMedia}>
+              <SignalObject />
+              <Image
+                src="/saad_lamkadam_portrait.png"
+                alt="Portrait of Saad Lamkadam"
+                width={800}
+                height={800}
+                priority
+                sizes="(max-width: 860px) 100vw, 40vw"
+              />
+            </div>
             <figcaption>Gżira, Malta · unrestricted EU/EEA work rights</figcaption>
           </figure>
         </section>
@@ -163,7 +183,7 @@ export default function Home() {
         </section>
 
         {/* 3. What I do — alternating editorial rows. */}
-        <section id="work" className={styles.work} aria-labelledby="work-title">
+        <section id="work" className={styles.work} aria-labelledby="work-title" data-cursor-band>
           <SectionHead id="work-title">Systems in production</SectionHead>
 
           <article className={styles.featureRow} data-anim="reveal">
@@ -196,8 +216,20 @@ export default function Home() {
           <figcaption>— Saad Lamkadam</figcaption>
         </figure>
 
+        {/* 4b. Stack marquee — a continuous band of the tools used in production. */}
+        <div className={styles.marquee} data-anim="marquee" aria-hidden="true">
+          <div className={styles.marqueeTrack}>
+            {[...STACK, ...STACK].map((s, i) => (
+              <span key={`${s}-${i}`} className={styles.marqueeItem}>
+                {s}
+                <span className={styles.marqueeDot}>·</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* 5. Quick actions — one click to the PDF, GitHub and the contact details. */}
-        <section id="education" className={styles.results} aria-labelledby="results-title">
+        <section id="education" className={styles.results} aria-labelledby="results-title" data-cursor-band>
           <SectionHead id="results-title">Take it with you</SectionHead>
           <div className={styles.takeAway} data-anim="reveal">
             <a
@@ -307,7 +339,7 @@ export default function Home() {
       </main>
 
       {/* 8. Colophon footer — real details only. */}
-      <footer className={styles.colophon}>
+      <footer className={styles.colophon} data-cursor-band>
         <div className={styles.colophonGrid}>
           <div>
             <p className={styles.colophonName}>Saad (Jake) Lamkadam</p>
