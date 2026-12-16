@@ -16,10 +16,10 @@ export default function ReachIotDossier() {
     <div className={styles.page}>
       <Header />
 
-      <main className={styles.main}>
+      <main id="main" className={styles.main}>
         <div className={styles.container}>
           <Link href="/#work" className={styles.backLink}>
-            <ArrowLeft size={16} />
+            <ArrowLeft size={16} aria-hidden="true" />
             <span>Return to Systems Index</span>
           </Link>
 
@@ -37,7 +37,7 @@ export default function ReachIotDossier() {
 
           <div className={styles.schematicBox}>
             <h2 className={styles.boxTitle}>
-              <Activity size={16} className={styles.boxIcon} />
+              <Activity size={16} className={styles.boxIcon} aria-hidden="true" />
               <span>Multi-Site Telemetry Ingestion Pipeline</span>
             </h2>
             <div className={styles.schematicWrapper}>
@@ -52,7 +52,7 @@ export default function ReachIotDossier() {
           <div className={styles.specsGrid}>
             <div className={styles.specCard}>
               <h3 className={styles.cardHeading}>
-                <Zap size={16} className={styles.cardIcon} />
+                <Zap size={16} className={styles.cardIcon} aria-hidden="true" />
                 <span>75% Alert Triage Reduction</span>
               </h3>
               <p className={styles.cardText}>
@@ -63,7 +63,7 @@ export default function ReachIotDossier() {
 
             <div className={styles.specCard}>
               <h3 className={styles.cardHeading}>
-                <Database size={16} className={styles.cardIcon} />
+                <Database size={16} className={styles.cardIcon} aria-hidden="true" />
                 <span>28% Uptime Improvement</span>
               </h3>
               <p className={styles.cardText}>
@@ -74,7 +74,7 @@ export default function ReachIotDossier() {
 
             <div className={styles.specCard}>
               <h3 className={styles.cardHeading}>
-                <Shield size={16} className={styles.cardIcon} />
+                <Shield size={16} className={styles.cardIcon} aria-hidden="true" />
                 <span>GDPR Multi-Tenant Hardening</span>
               </h3>
               <p className={styles.cardText}>
@@ -85,7 +85,11 @@ export default function ReachIotDossier() {
           </div>
 
           <footer className={styles.dossierFooter}>
-            <span className={styles.clientTag}>Deployed by Sens Innovation Ltd / Llobeno Ltd · Gzira, Malta</span>
+            <span className={styles.clientTag}>Deployed by Sens Innovation Ltd / Llobeno Ltd · Gżira, Malta</span>
+            <a href="mailto:saad.lamkadam@gmail.com?subject=REACH%20IoT%20dossier" className={styles.ctaButton}>
+              <span>Ask me about REACH IoT</span>
+              <ArrowLeft size={14} aria-hidden="true" style={{ transform: "rotate(180deg)" }} />
+            </a>
           </footer>
         </div>
       </main>

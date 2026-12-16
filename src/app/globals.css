@@ -1,287 +1,87 @@
-/* Saad Lamkadam — editorial layout with an Art Deco system laid over it.
- * Three materials: vellum (reading), brass (structure), obsidian enamel (instruments).
- * One light source at 135° (top-left). One motion curve. Golden-ratio spacing. */
-:root {
-  /* I. Vellum & ink */
-  --stone: #f7f6f2;
-  --stone-2: #ece8df;
-  --mat: #ffffff;
-  --frame-line: #d8d2c5;
-  --ink: #15171c;
-  --ink-body: #2c313a;
-  --ink-2: #4a505c;
-
-  /* II. Brass */
-  --brass: #9e7b35;
-  --brass-light: #d6af59;
-  --brass-pale: #efe0b8;
-
-  /* III. Harbour navy & obsidian enamel */
-  --harbour: #13233d;
-  --harbour-deep: #0e1a2e;
-  --obsidian: #111317;
-  --console-inset: #0d0f12;
-  --on-dark: #f3f1ec;
-  --on-dark-2: #aab3c2;
-
-  /* Lights */
-  --amber: #ffb347;
-  --telemetry: #2da44e;
-  --crimson: #f85149;
-  --focus: #3b82f6;
-
-  /* ClawQuant instrument */
-  --console-frame: var(--obsidian);
-  --console-bezel: #262a31;
-  --console-screen-inset: var(--console-inset);
-  --console-text-bright: var(--on-dark);
-  --console-text-dim: #8b94a3;
-
-  /* Single light source, 135°: highlight top-left, shadow bottom-right */
-  --lit-dark: inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.4);
-  --lit-light: inset 1px 1px 0 rgba(255, 255, 255, 0.9), inset -1px -1px 0 rgba(0, 0, 0, 0.1);
-  --lit-pressed: inset 2px 2px 3px rgba(0, 0, 0, 0.35);
-  --cast: 2px 2px 0 rgba(0, 0, 0, 0.18);
-
-  /* Golden-ratio spacing (φ = 1.618) */
-  --space-1: 0.382rem;
-  --space-2: 0.618rem;
-  --space-3: 1rem;
-  --space-4: 1.618rem;
-  --space-5: 2.618rem;
-  --space-6: 4.236rem;
-  --space-7: 6.854rem;
-
-  --margin: clamp(1rem, 5vw, 5rem);
-  --content: 1360px;
-  --section-pad: clamp(4.236rem, 9vw, 6.854rem);
-
-  /* One motion personality */
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-hover: 200ms;
-  --dur-fade: 220ms;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  background-color: var(--stone);
-}
-
-html,
-body {
-  overflow-x: clip;
-  color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* Saad Lamkadam — High-Contrast Monochrome implementation.
+ * Tokens come from design-system/tokens.css (single source of truth); this file holds only
+ * structural base rules and the layout primitives shared across routes. No raw colour values. */
+@import "../../design-system/tokens.css";
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
-/* Streamline speedlines etched into the vellum; drifts at 0.382× scroll (set by InteractionLayer) */
-body::before {
-  content: "";
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Skip link: hidden until focused, then pinned top-left over everything. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.skip-link:focus {
   position: fixed;
-  inset: -50% 0 0 0;
-  height: 200%;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.035;
-  background-image: repeating-linear-gradient(
-    180deg,
-    var(--ink) 0 1px,
-    transparent 1px 5px,
-    var(--ink) 5px 6px,
-    transparent 6px 10px,
-    var(--ink) 10px 11px,
-    transparent 11px 96px
-  );
-  transform: translate3d(0, calc(var(--scroll-y, 0) * -0.382px), 0);
-  will-change: transform;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font-family: inherit;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-/* Brass focus ring for keyboard users (knob, tabs, dossiers, links) */
-:focus-visible {
-  outline: 2px solid var(--brass-light);
+  left: 12px;
+  top: 12px;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  padding: 8px 12px;
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--ink);
 }
 
-/* Print: ink on white, no instruments' enamel, no etched texture */
+/* Native <details> FAQ: 44px summary rows + visible focus ring. */
+details>summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+details>summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Print: ink on white, no dark bands, no decoration. */
 @media print {
+
   html,
   body,
   section,
-  [data-ui] {
+  footer {
     background: #fff !important;
     color: #000 !important;
     box-shadow: none !important;
-    text-shadow: none !important;
   }
-  body::before,
-  header,
-  [role="tablist"],
-  [role="radiogroup"],
+
+  button,
   svg[aria-hidden="true"],
   [aria-hidden="true"] {
     display: none !important;
   }
+
   * {
     color: #000 !important;
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
-  [data-ui],
+
   article,
   li {
     break-inside: avoid;
-    clip-path: none !important;
-    border: 1px solid #999 !important;
   }
+
   a[href^="http"]::after,
   a[href^="mailto"]::after {
     content: " (" attr(href) ")";
     font-size: 0.8em;
-  }
-}
-
-::selection {
-  background: var(--brass-pale);
-  color: var(--ink);
-}
-
-/* Specular sheen: a tight highlight that follows the pointer across brass surfaces */
-[data-sheen] {
-  position: relative;
-  isolation: isolate;
-}
-
-[data-sheen]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    120px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.45),
-    transparent 60%
-  );
-  transition: opacity var(--dur-hover) var(--ease);
-  z-index: 1;
-}
-
-[data-sheen]:hover::after {
-  opacity: 1;
-}
-
-/* Brass shutter: drawn across a section when you jump to it from the navigation */
-.shutter {
-  position: relative;
-}
-
-.shutter::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--brass-light);
-  transform: scaleX(0);
-  transform-origin: left;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.shutter.shutter-run::before {
-  animation: shutter 900ms var(--ease) both;
-}
-
-@keyframes shutter {
-  0% {
-    transform: scaleX(0);
-    opacity: 1;
-  }
-  55% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 0;
-  }
-}
-
-/* Section entrances: CSS scroll timeline only, so content is never hidden without support */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal > * {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 62%;
-    }
-    .reveal > *:nth-child(2) {
-      animation-range: entry 8% entry 72%;
-    }
-    .reveal > *:nth-child(3) {
-      animation-range: entry 16% entry 82%;
-    }
-    .reveal > *:nth-child(n + 4) {
-      animation-range: entry 22% entry 90%;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  body::before {
-    transform: none;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 1ms !important;
-    transition-duration: 1ms !important;
   }
 }

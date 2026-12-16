@@ -1,0 +1,224 @@
+/* DesignLens Pro — brand tokens: High-Contrast Monochrome (high-contrast-mono) — single source of truth. No banned patterns.
+ *
+ * Fonts are loaded in src/app/layout.tsx via next/font (Archivo, OFL-1.1, self-hosted + font-display: swap).
+ * The bundle's @font-face blocks referenced /design-system/fonts/archivo-var.woff2 and contained invalid
+ * `font-weight: 600–800 (variable)` syntax; next/font emits equivalent, valid @font-face rules instead.
+ *
+ * This file is the ONLY place raw colour values live. Components reference roles only (var(--color-*)).
+ */
+
+:root {
+  /* Color — roles and usage ratios */
+  --color-canvas: #fbfbf9;
+  --color-ink: #0a0a0a;
+  --color-accent: #0057ff;
+  --color-accent-strong: color-mix(in srgb, #0057ff 82%, #0a0a0a);
+  --color-accent-on-dark: #4d8dff;
+  /* on #0a0a0a ink bands: 6.19:1 */
+  --color-on-accent: #ffffff;
+  --color-muted: #5c5c5c;
+  --color-border: color-mix(in srgb, #0a0a0a 14%, #fbfbf9);
+  --color-surface: color-mix(in srgb, #0a0a0a 3%, #fbfbf9);
+  --color-focus: #0057ff;
+
+  /* Inverted band (full-bleed ink sections, instrument, colophon). These are "always dark on
+   * light" and do NOT flip under prefers-color-scheme: dark, so the band keeps its contrast. */
+  --color-band-bg: #0a0a0a;
+  --color-band-fg: #fbfbf9;
+  --color-band-muted: color-mix(in srgb, #fbfbf9 70%, #0a0a0a);
+  --color-band-rule: color-mix(in srgb, #fbfbf9 18%, #0a0a0a);
+  --color-band-accent: #4d8dff;
+  /* accent on band bg: 6.19:1 */
+
+  /* Typography — next/font exposes the hashed family names as --font-archivo / --font-plex-mono
+   * on <html> (see src/app/layout.tsx); fall back to the literal family if that fails. */
+  --font-display: var(--font-archivo, "Archivo"), system-ui, sans-serif;
+  --font-body: var(--font-archivo, "Archivo"), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono, "IBM Plex Mono"), ui-monospace, monospace;
+  --type-base: 17px;
+  --type-display: clamp(3rem, 7vw, 6.5rem);
+  --type-h2: clamp(2rem, 4vw, 3.25rem);
+  --type-h3: 1.5rem;
+  --type-body: 1.0625rem;
+  --type-label: 0.8125rem;
+
+  /* Spacing — 4px base, section rhythm */
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 56px;
+  --space-md: 112px;
+  --space-pause: 184px;
+  --space-lg: 184px;
+  --max-width: 1360px;
+  --gutter: 24px;
+
+  /* Shape */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-pill: 999px;
+  --border-hairline: 1px solid var(--color-border);
+
+  /* Shadows — neutral only */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  /* Motion */
+  --dur-fast: 90ms;
+  --dur-base: 160ms;
+  --dur-slow: 280ms;
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-enter: cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--type-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--type-display);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h1 em,
+h1 i {
+  font-style: normal;
+}
+
+p {
+  max-width: 65ch;
+}
+
+/* List items are capped at the measure only when they are prose; layout rows (grids, cards)
+ * opt out with `max-width: none` in their own module. */
+li {
+  max-width: 65ch;
+}
+
+a {
+  color: var(--color-ink);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0.875rem 1.25rem;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.875rem 1.25rem;
+}
+
+.btn-tertiary {
+  background: transparent;
+  border: 0;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 10;
+  background: var(--color-canvas);
+  padding: 8px 12px;
+}
+
+/* Dark parity — contrast-checked against #12100d:
+ * ink 16.6:1, muted 8.4:1, accent 6.1:1, accent on canvas 5.32:1 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #12100d;
+    --color-ink: #f2efe8;
+    --color-surface: #1a1713;
+    --color-muted: #b9b1a3;
+    --color-border: rgba(242, 239, 232, 0.16);
+    --color-accent: #4d8dff;
+    --color-accent-strong: #7aa9ff;
+    --color-accent-on-dark: #4d8dff;
+    --color-on-accent: #0a0a0a;
+    --color-focus: #4d8dff;
+    /* band tokens intentionally unchanged — they are always dark-on-light */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

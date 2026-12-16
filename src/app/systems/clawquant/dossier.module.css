@@ -1,14 +1,15 @@
+/* High-Contrast Monochrome dossier detail — shared by /systems/clawquant and /systems/reach-iot. */
 .page {
   min-height: 100vh;
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
+  background: var(--color-canvas);
+  color: var(--color-ink);
   display: flex;
   flex-direction: column;
 }
 
 .main {
   flex: 1;
-  padding: var(--space-5) var(--space-4) var(--space-6) var(--space-4);
+  padding: var(--space-sm) var(--gutter) var(--space-md);
 }
 
 .container {
@@ -16,197 +17,206 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-sm);
 }
 
 .backLink {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-body);
-  font-size: var(--font-sm);
-  font-weight: 600;
-  color: var(--ink-secondary);
-  border-bottom: 1px solid transparent;
+  gap: var(--space-2xs);
+  min-height: 44px;
   width: fit-content;
-  transition: all 0.15s ease;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--type-label);
+  font-weight: 600;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .backLink:hover {
-  color: var(--brass-primary);
-  border-bottom-color: var(--brass-primary);
+  color: var(--color-ink);
 }
 
 .header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: var(--space-4);
+  gap: var(--space-2xs);
+  border-bottom: var(--border-hairline);
+  padding-bottom: var(--space-sm);
 }
 
 .badgeRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
 }
 
 .badge {
-  font-family: var(--font-mono);
-  font-size: var(--font-xs);
-  letter-spacing: 0.14em;
-  color: var(--brass-primary);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--type-label);
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
   font-weight: 600;
 }
 
 .badgeDate {
-  font-family: var(--font-mono);
-  font-size: var(--font-xs);
-  color: var(--ink-muted);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--type-label);
+  color: var(--color-muted);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
-  font-weight: 700;
-  color: var(--ink-primary);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--color-ink);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0;
 }
 
 .lead {
-  font-size: var(--font-md);
-  line-height: 1.618;
-  color: var(--ink-secondary);
-  max-width: 780px;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--color-muted);
+  max-width: 65ch;
+  margin: 0;
 }
 
 .schematicBox {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  padding: var(--space-4);
-  box-shadow: var(--shadow-subtle);
+  border: var(--border-hairline);
+  padding: var(--space-sm);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-xs);
 }
 
 .boxTitle {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--font-sm);
-  color: var(--ink-primary);
-  letter-spacing: 0.08em;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--type-label);
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .boxIcon {
-  color: var(--brass-primary);
+  color: var(--color-accent);
 }
 
 .schematicWrapper {
   overflow-x: auto;
-  padding: var(--space-2) 0;
+  padding: var(--space-2xs) 0;
 }
 
 .specsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
 }
 
 .specCard {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 4px;
-  padding: var(--space-4);
+  border-top: 2px solid var(--color-ink);
+  padding-top: var(--space-xs);
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  box-shadow: var(--shadow-subtle);
+  gap: var(--space-2xs);
 }
 
 .cardHeading {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-md);
-  font-weight: 600;
-  color: var(--ink-primary);
+  gap: var(--space-2xs);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink);
 }
 
 .cardIcon {
-  color: var(--brass-primary);
+  color: var(--color-accent);
 }
 
 .cardText {
-  font-size: var(--font-sm);
+  margin: 0;
+  font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--ink-secondary);
+  color: var(--color-muted);
 }
 
 .codeSection {
-  background: var(--console-frame);
-  border: 1px solid var(--console-bezel);
-  border-radius: 6px;
-  padding: var(--space-4);
-  color: var(--console-text-bright);
+  background: var(--color-band-bg);
+  color: var(--color-band-fg);
+  padding: var(--space-sm);
 }
 
 .codeSection .boxTitle {
-  color: var(--console-text-bright);
-  margin-bottom: var(--space-3);
+  color: var(--color-band-fg);
+  margin-bottom: var(--space-xs);
 }
 
 .codeBlock {
-  font-family: var(--font-mono);
-  font-size: var(--font-xs);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
   line-height: 1.6;
   overflow-x: auto;
-  color: #a0aec0;
-  background: var(--console-screen-inset);
-  padding: var(--space-3);
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--color-band-fg);
+  margin: 0;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-band-rule);
+  border-radius: var(--radius-sm);
 }
 
 .dossierFooter {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-subtle);
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--border-hairline);
 }
 
 .ctaButton {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  background: var(--ink-primary);
-  color: #fff;
-  padding: var(--space-2) var(--space-4);
-  border-radius: 4px;
-  font-size: var(--font-sm);
+  gap: var(--space-2xs);
+  min-height: 44px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
   font-weight: 600;
-  transition: all 0.15s ease;
+  text-decoration: none;
+  transition: background-color var(--dur-base) var(--ease-standard);
 }
 
 .ctaButton:hover {
-  background: #252932;
-  transform: translateY(-1px);
+  color: var(--color-on-accent);
+  background: var(--color-accent-strong);
 }
 
 .clientTag {
-  font-family: var(--font-mono);
-  font-size: var(--font-sm);
-  color: var(--ink-muted);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--type-label);
+  color: var(--color-muted);
 }
 
 @media (max-width: 860px) {
   .specsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dossierFooter {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

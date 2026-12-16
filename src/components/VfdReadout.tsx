@@ -1,63 +1,51 @@
-"use client";
-
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import styles from "./VfdReadout.module.css";
 
-type VfdReadoutProps = {
-  value: number;
-  prefix?: string;
-  suffix?: string;
+export type Result = {
+  value: string;
   label: string;
+  source: string;
 };
 
-const DURATION = 1200;
-const fmt = (n: number) => n.toLocaleString("en-GB");
+/**
+ * Measured outcomes with a source column. No counters, no glow — the value is real text,
+ * sized by the display face, and the source makes each claim checkable.
+ */
+export const results: Result[] = [
+  {
+    value: "75%",
+    label: "less manual intervention on hotel energy sites",
+    source: "REACH project, 2023–25",
+  },
+  {
+    value: "28%",
+    label: "more uptime on the same IoT sensor network",
+    source: "REACH project, 2023–25",
+  },
+  {
+    value: "30%",
+    label: "shorter processing delays across ministry approval workflows",
+    source: "Office of the Prime Minister, 2022–23",
+  },
+  {
+    value: "1,400+",
+    label: "employees paid by the automated payroll printing system",
+    source: "Metallform Malta, 2019–20",
+  },
+];
 
-// Amber vacuum-fluorescent readout. Renders the real value on the server; ticks up from zero
-// the first time it scrolls into view.
-export function VfdReadout({ value, prefix = "", suffix = "", label }: VfdReadoutProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(value);
+type ReadoutProps = {
+  value: string;
+  label: string;
+  source: string;
+};
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / DURATION);
-          const eased = 1 - Math.pow(1 - t, 4);
-          setShown(Math.round(value * eased));
-          if (t < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.6 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
-
+export function VfdReadout({ value, label, source }: ReadoutProps) {
   return (
-    <div ref={ref} className={styles.readout}>
-      <span className={styles.tube} aria-hidden="true">
-        {prefix}
-        {fmt(shown)}
-        {suffix}
-      </span>
-      <span className={styles.srOnly}>
-        {prefix}
-        {fmt(value)}
-        {suffix}
-      </span>
+    <div className={styles.readout}>
+      <span className={styles.value}>{value}</span>
       <span className={styles.label}>{label}</span>
+      <span className={styles.source}>{source}</span>
     </div>
   );
 }

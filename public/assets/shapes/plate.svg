@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Signal plate">
+  <rect width="240" height="160" fill="#0a0a0a"/>
+  <rect x="24" y="24" width="120" height="8" fill="#0057ff"/>
+  <rect x="24" y="128" width="192" height="2" fill="#fbfbf9"/>
+</svg>

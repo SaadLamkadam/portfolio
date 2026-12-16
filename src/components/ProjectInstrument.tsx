@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Falcon } from "./Falcon";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Schematic } from "./Schematic";
 import styles from "./ProjectInstrument.module.css";
 
 type SystemKey = "clawquant" | "reach";
 type TabKey = "overview" | "schematic" | "extra";
 
-const SPRING = { type: "spring", stiffness: 450, damping: 28 } as const;
+const SYSTEM_ORDER: SystemKey[] = ["clawquant", "reach"];
+const TAB_ORDER: TabKey[] = ["overview", "schematic", "extra"];
 const FADE = { duration: 0.22, ease: [0.16, 1, 0.3, 1] } as const;
 const TRIP_MS = 3200;
 
@@ -46,6 +46,9 @@ export const ProjectInstrument: React.FC = () => {
   const [tab, setTab] = useState<TabKey>("overview");
   const [tripped, setTripped] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const systemRefs = useRef<Record<SystemKey, HTMLButtonElement | null>>({ clawquant: null, reach: null });
+  const tabRefs = useRef<Record<TabKey, HTMLButtonElement | null>>({ overview: null, schematic: null, extra: null });
+  const reduceMotion = useReducedMotion();
   const s = SYSTEMS[system];
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -62,64 +65,80 @@ export const ProjectInstrument: React.FC = () => {
     timer.current = window.setTimeout(() => setTripped(false), TRIP_MS);
   };
 
+  // Roving tabindex: arrows move selection, only the current item is in the tab order.
+  const onSystemKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const i = SYSTEM_ORDER.indexOf(system);
+    let next: SystemKey | null = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = SYSTEM_ORDER[(i + 1) % SYSTEM_ORDER.length];
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = SYSTEM_ORDER[(i - 1 + SYSTEM_ORDER.length) % SYSTEM_ORDER.length];
+    if (e.key === "Home") next = SYSTEM_ORDER[0];
+    if (e.key === "End") next = SYSTEM_ORDER[SYSTEM_ORDER.length - 1];
+    if (next) {
+      e.preventDefault();
+      selectSystem(next);
+      systemRefs.current[next]?.focus();
+    }
+  };
+
+  const onTabKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const i = TAB_ORDER.indexOf(tab);
+    let next: TabKey | null = null;
+    if (e.key === "ArrowRight") next = TAB_ORDER[(i + 1) % TAB_ORDER.length];
+    if (e.key === "ArrowLeft") next = TAB_ORDER[(i - 1 + TAB_ORDER.length) % TAB_ORDER.length];
+    if (e.key === "Home") next = TAB_ORDER[0];
+    if (e.key === "End") next = TAB_ORDER[TAB_ORDER.length - 1];
+    if (next) {
+      e.preventDefault();
+      setTab(next);
+      tabRefs.current[next]?.focus();
+    }
+  };
+
   return (
     <div className={`${styles.chassis} ${tripped ? styles.isTripped : ""}`} data-ui>
-      <span className={`${styles.rivet} ${styles.rTl}`} aria-hidden="true" />
-      <span className={`${styles.rivet} ${styles.rTr}`} aria-hidden="true" />
-      <span className={`${styles.rivet} ${styles.rBl}`} aria-hidden="true" />
-      <span className={`${styles.rivet} ${styles.rBr}`} aria-hidden="true" />
-
       <div className={styles.topBar}>
-        <div className={styles.identity}>
-          <span className={styles.instrumentId}>{s.id}</span>
-          <span className={styles.status}>
-            <span className={`${styles.led} ${tripped ? styles.ledRed : styles.ledGreen}`} aria-hidden="true" />
-            {tripped ? "breaker tripped · orders blocked" : "runtime 24/7"}
-          </span>
-        </div>
-        <Falcon className={styles.crest} state={tripped ? "tripped" : "nominal"} />
+        <span className={styles.instrumentId}>{s.id}</span>
+        <span className={styles.status} role="status" aria-live="polite">
+          <span className={`${styles.led} ${tripped ? styles.ledAlert : styles.ledOk}`} aria-hidden="true" />
+          {tripped ? "breaker tripped · orders blocked" : "runtime 24/7"}
+        </span>
       </div>
 
-      {/* Rotary selector: the knob turns between the two systems */}
       <div className={styles.selector} role="radiogroup" aria-label="Choose the system shown">
-        <button
-          type="button"
-          role="radio"
-          aria-checked={system === "clawquant"}
-          className={styles.position}
-          onClick={() => selectSystem("clawquant")}
-        >
-          ClawQuant
-        </button>
-        <motion.button
-          type="button"
-          className={styles.knob}
-          aria-label={`Turn to ${system === "clawquant" ? "REACH IoT" : "ClawQuant"}`}
-          onClick={() => selectSystem(system === "clawquant" ? "reach" : "clawquant")}
-          animate={{ rotate: system === "clawquant" ? -50 : 50 }}
-          transition={SPRING}
-        >
-          <span className={styles.pointer} />
-        </motion.button>
-        <button
-          type="button"
-          role="radio"
-          aria-checked={system === "reach"}
-          className={styles.position}
-          onClick={() => selectSystem("reach")}
-        >
-          REACH IoT
-        </button>
+        {SYSTEM_ORDER.map((key) => (
+          <button
+            key={key}
+            ref={(el) => {
+              systemRefs.current[key] = el;
+            }}
+            type="button"
+            role="radio"
+            aria-checked={system === key}
+            tabIndex={system === key ? 0 : -1}
+            className={`${styles.position} ${system === key ? styles.positionActive : ""}`}
+            onClick={() => selectSystem(key)}
+            onKeyDown={onSystemKey}
+          >
+            {SYSTEMS[key].name}
+          </button>
+        ))}
       </div>
 
       <div className={styles.tabsRack} role="tablist" aria-label={`${s.name} details`}>
-        {(["overview", "schematic", "extra"] as TabKey[]).map((t) => (
+        {TAB_ORDER.map((t) => (
           <button
             key={t}
+            ref={(el) => {
+              tabRefs.current[t] = el;
+            }}
+            id={`tab-${t}`}
             type="button"
             role="tab"
             aria-selected={tab === t}
+            aria-controls="instrument-panel"
+            tabIndex={tab === t ? 0 : -1}
             onClick={() => setTab(t)}
+            onKeyDown={onTabKey}
             className={`${styles.tab} ${tab === t ? styles.tabActive : ""}`}
           >
             {t === "overview" ? "Overview" : t === "schematic" ? "Schematic" : s.extraTab}
@@ -127,14 +146,19 @@ export const ProjectInstrument: React.FC = () => {
         ))}
       </div>
 
-      <div className={styles.screen} role="tabpanel">
+      <div
+        id="instrument-panel"
+        className={styles.screen}
+        role="tabpanel"
+        aria-labelledby={`tab-${tab}`}
+      >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={`${system}-${tab}`}
-            initial={{ opacity: 0, y: 4 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={FADE}
+            exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+            transition={reduceMotion ? { duration: 0 } : FADE}
             className={styles.screenContent}
           >
             {tab === "overview" && (
@@ -154,7 +178,7 @@ export const ProjectInstrument: React.FC = () => {
             {tab === "schematic" && (
               <>
                 <p className={styles.screenTitle}>{s.schematic.title}</p>
-                <Schematic {...s.schematic} />
+                <Schematic {...s.schematic} tone="light" />
                 {system === "clawquant" && (
                   <pre className={styles.log}>
                     <code>{`[state] equity floor: protected\n[order] DUAL-PROD-BTCUSDT-1729432000214`}</code>
@@ -167,9 +191,8 @@ export const ProjectInstrument: React.FC = () => {
               <>
                 <p className={styles.screenTitle}>Circuit-breaker drill</p>
                 <p className={styles.screenNote}>
-                  A simulation that runs in your browser, with no connection to the live engine. It shows
-                  what happens on a volatility cascade: the breaker trips and no new order leaves the router
-                  until conditions reset.
+                  A browser simulation with no connection to the live engine. On a volatility cascade the breaker
+                  trips and no order leaves the router until conditions reset.
                 </p>
                 <div className={styles.simRow}>
                   <button type="button" onClick={tripBreaker} className={styles.simButton} disabled={tripped}>

@@ -15,51 +15,57 @@
 }
 
 .dark .node {
-  stroke: var(--brass-light);
+  stroke: var(--color-band-fg);
 }
+
 .dark .text {
-  fill: var(--on-dark);
+  fill: var(--color-band-fg);
 }
+
 .dark .dim {
-  stroke: rgba(214, 175, 89, 0.4);
+  stroke: var(--color-band-rule);
 }
+
 .dark .wire path {
-  stroke: var(--brass-light);
+  stroke: var(--color-band-fg);
 }
 
 .light .node {
-  stroke: var(--brass);
+  stroke: var(--color-ink);
 }
+
 .light .text {
-  fill: var(--ink);
+  fill: var(--color-ink);
 }
+
 .light .dim {
-  stroke: rgba(158, 123, 53, 0.45);
+  stroke: var(--color-border);
 }
+
 .light .wire path {
-  stroke: var(--brass);
+  stroke: var(--color-ink);
 }
 
 .gate {
-  fill: var(--brass-light);
-  stroke: var(--brass-light);
+  fill: var(--color-band-accent);
+  stroke: var(--color-band-accent);
 }
 
 .wire .arrow {
-  fill: var(--brass-light);
+  fill: var(--color-band-accent);
 }
 
 .light .wire .arrow {
-  fill: var(--brass);
+  fill: var(--color-accent);
 }
 
 .text,
 .gateText {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 16px;
 }
 
 .gateText {
-  fill: var(--ink);
+  fill: var(--color-band-bg);
   font-weight: 600;
 }

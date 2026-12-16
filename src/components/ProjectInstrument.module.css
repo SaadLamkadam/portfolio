@@ -1,241 +1,154 @@
-/* Obsidian enamel instrument: chamfered chassis, brass inlay, rivets, lit from the top-left. */
+/* High-Contrast Monochrome instrument: flat canvas surface, hairline frame, one signal colour.
+ * Sits on the ink band of the Work section, so it inverts to canvas + ink. No glow, no radius. */
 .chassis {
-  --c: 16px;
-  position: relative;
+  /* Local role remap: the instrument is always a light card on the dark band, in both colour
+   * schemes, so its inner rules can keep using --color-ink/canvas/muted/accent unchanged. */
+  --color-ink: #0a0a0a;
+  --color-canvas: #fbfbf9;
+  --color-muted: #5c5c5c;
+  --color-border: color-mix(in srgb, #0a0a0a 14%, #fbfbf9);
+  --color-accent: #0057ff;
+  --color-on-accent: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-xs);
   width: 100%;
-  padding: var(--space-4);
-  background: var(--console-frame);
-  color: var(--console-text-bright);
-  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c));
-  box-shadow: var(--lit-dark);
+  padding: var(--space-sm) clamp(1rem, 2.4vw, 1.618rem);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--color-canvas);
+  border-radius: var(--radius-sm);
 }
 
-.chassis::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(214, 175, 89, 0.5);
-  clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
-  pointer-events: none;
-  transition: border-color var(--dur-fade) var(--ease);
-}
-
-.isTripped::before {
-  border-color: rgba(248, 81, 73, 0.6);
-}
-
-.rivet {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brass);
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.55), inset -1px -1px 0 rgba(0, 0, 0, 0.5);
-}
-
-.rTl {
-  top: 18px;
-  left: 18px;
-}
-.rTr {
-  top: 18px;
-  right: 18px;
-}
-.rBl {
-  bottom: 18px;
-  left: 18px;
-}
-.rBr {
-  bottom: 18px;
-  right: 18px;
+.isTripped {
+  border-color: var(--color-accent);
 }
 
 .topBar {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: 0 var(--space-2);
-}
-
-.identity {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--console-text-dim);
+  gap: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--border-hairline);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--type-label);
 }
 
 .instrumentId {
-  color: var(--brass-light);
+  color: var(--color-ink);
+  font-weight: 600;
 }
 
 .status {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-2xs);
+  color: var(--color-muted);
 }
 
 .led {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
 }
 
-.ledGreen {
-  background: var(--telemetry);
-  box-shadow: 0 0 8px var(--telemetry);
+.ledOk {
+  background: var(--color-ink);
 }
 
-.ledRed {
-  background: var(--crimson);
-  box-shadow: 0 0 8px var(--crimson);
+.ledAlert {
+  background: var(--color-accent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ledGreen {
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-}
-
-@keyframes pulse {
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.crest {
-  width: 64px;
-  height: auto;
-  flex-shrink: 0;
-}
-
-/* Rotary selector */
+/* System selector — segmented control (replaces the rotary knob) */
 .selector {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: 8px;
-  background: var(--console-screen-inset);
-  box-shadow: var(--lit-pressed);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .position {
+  min-height: 44px;
+  padding: var(--space-2xs) var(--space-xs);
   border: 0;
   background: transparent;
-  color: var(--console-text-dim);
-  font-family: var(--font-mono);
+  color: var(--color-muted);
+  font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.875rem;
-  padding: var(--space-2);
+  font-weight: 500;
   cursor: pointer;
-  transition: color var(--dur-hover) var(--ease);
+  transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
 }
 
-.position:first-child {
-  text-align: right;
+.position+.position {
+  border-left: 1px solid var(--color-ink);
 }
 
-.position:last-child {
-  text-align: left;
+.position:hover {
+  color: var(--color-ink);
 }
 
-.position[aria-checked="true"] {
-  color: var(--amber);
-  text-shadow: 0 0 8px rgba(255, 179, 71, 0.5);
+.positionActive {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  font-weight: 600;
 }
 
-.knob {
-  position: relative;
-  width: 52px;
-  height: 52px;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  /* knurled brass rim, lit top-left */
-  background:
-    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35), transparent 45%),
-    radial-gradient(circle, var(--brass) 0 54%, transparent 55%),
-    repeating-conic-gradient(var(--brass-light) 0 6deg, var(--brass) 6deg 12deg);
-  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.55), inset -2px -2px 3px rgba(0, 0, 0, 0.35);
-}
-
-.knob:active {
-  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55), inset -1px -1px 2px rgba(0, 0, 0, 0.35);
-}
-
-.pointer {
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  width: 3px;
-  height: 16px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--obsidian);
+.positionActive:hover {
+  color: var(--color-canvas);
 }
 
 /* Tabs */
 .tabsRack {
   display: flex;
-  gap: var(--space-1);
-  padding: 4px;
-  border-radius: 8px;
-  background: var(--console-screen-inset);
+  border-bottom: var(--border-hairline);
 }
 
 .tab {
   flex: 1;
-  padding: 0.618rem 0.75rem;
+  min-height: 44px;
+  padding: var(--space-2xs) var(--space-xs);
   border: 0;
-  border-radius: 6px;
   background: transparent;
-  color: var(--console-text-dim);
+  color: var(--color-muted);
   font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
-  transition: color var(--dur-hover) var(--ease), transform var(--dur-hover) var(--ease);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard);
 }
 
 .tab:hover {
-  color: var(--console-text-bright);
-}
-
-.tab:active {
-  transform: translateY(2px);
+  color: var(--color-ink);
 }
 
 .tabActive {
-  background: var(--console-bezel);
-  color: var(--console-text-bright);
+  color: var(--color-ink);
   font-weight: 600;
-  box-shadow: var(--lit-dark);
+  border-bottom-color: var(--color-accent);
 }
 
-/* Recessed screen */
+/* Screen */
 .screen {
-  background: var(--console-screen-inset);
-  border-radius: 8px;
-  padding: clamp(1rem, 2.4vw, 1.618rem);
-  min-height: 15rem;
-  box-shadow: var(--lit-pressed);
+  padding-block: var(--space-sm) var(--space-xs);
+  min-height: 14rem;
 }
 
 .screenContent {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-sm);
 }
 
 .screenTitle {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.618rem);
-  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
@@ -243,115 +156,110 @@
 .specGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: 0;
+  margin: 0;
+  border-top: var(--border-hairline);
 }
 
 .specGrid div {
-  border-radius: 6px;
-  padding: var(--space-3);
-  background: var(--obsidian);
-  box-shadow: var(--lit-dark);
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) 0;
+  border-bottom: var(--border-hairline);
 }
 
 .specGrid dt {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.75rem;
-  color: var(--console-text-dim);
+  color: var(--color-muted);
 }
 
 .specGrid dd {
-  margin-top: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: clamp(0.9375rem, 1.4vw, 1.125rem);
+  margin: var(--space-3xs) 0 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
   font-weight: 600;
-  color: var(--amber);
-  text-shadow: 0 0 8px rgba(255, 179, 71, 0.45);
+  color: var(--color-ink);
 }
 
 .log {
-  font-family: var(--font-mono);
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.8125rem;
   line-height: 1.6;
-  color: var(--telemetry);
+  color: var(--color-muted);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .screenNote {
+  margin: 0;
   font-size: 1rem;
   line-height: 1.55;
-  color: var(--console-text-dim);
+  color: var(--color-muted);
+  max-width: 56ch;
 }
 
 .simRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3) var(--space-4);
+  gap: var(--space-xs) var(--space-sm);
 }
 
 .simButton {
-  padding: 0.75rem 1.1rem;
-  border: 0;
-  border-radius: 4px;
-  background: var(--console-bezel);
-  color: var(--on-dark);
+  min-height: 44px;
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  font: inherit;
   font-weight: 600;
   font-size: 0.9375rem;
   cursor: pointer;
-  box-shadow: var(--lit-dark), var(--cast);
-  transition: transform var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease);
+  transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
 }
 
 .simButton:hover:not(:disabled) {
-  color: var(--amber);
-}
-
-.simButton:active:not(:disabled),
-.simButton:disabled {
-  transform: translateY(2px);
-  box-shadow: var(--lit-pressed);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .simButton:disabled {
-  color: var(--crimson);
+  background: transparent;
+  color: var(--color-muted);
   cursor: default;
 }
 
 .simStatus {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.875rem;
-  color: var(--console-text-dim);
+  color: var(--color-muted);
 }
 
 .isTripped .simStatus {
-  color: var(--crimson);
+  color: var(--color-accent);
 }
 
 .stackList {
   list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
+  gap: var(--space-2xs);
+  font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.875rem;
 }
 
 .stackList li {
-  border-radius: 4px;
-  padding: 0.382rem 0.618rem;
-  background: var(--obsidian);
-  box-shadow: var(--lit-dark);
+  padding: 4px var(--space-2xs);
+  border: var(--border-hairline);
+  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 520px) {
   .specGrid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .crest {
-    width: 48px;
-  }
-  .position {
-    font-size: 0.8125rem;
   }
 }

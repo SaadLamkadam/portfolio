@@ -2,77 +2,160 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--stone);
-  box-shadow: 0 1px 0 var(--frame-line);
+  background: var(--color-canvas);
+  border-bottom: var(--border-hairline);
 }
 
 .inner {
-  max-width: calc(var(--content) + 2 * var(--margin));
-  margin: 0 auto;
-  padding: var(--space-3) var(--margin);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--gutter);
+  max-width: calc(var(--max-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 0 var(--gutter);
+  min-height: 4.5rem;
 }
 
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-2xs);
+  min-height: 44px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-decoration: none;
   white-space: nowrap;
 }
 
-/* Falcon mark drawn in the darker brass so it reads on vellum */
 .mark {
-  width: 34px;
-  height: auto;
-}
-
-.wordmark .mark path {
-  stroke: var(--brass);
+  width: 26px;
+  height: 26px;
+  color: var(--color-accent);
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-sm);
 }
 
-.navLink {
-  font-size: 1rem;
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2xs);
+  font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--ink-2);
-  transition: color var(--dur-hover) var(--ease);
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-standard);
 }
 
-.navLink:hover {
-  color: var(--ink);
+.link:hover {
+  color: var(--color-ink);
 }
 
-.action {
-  font-size: 1rem;
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  white-space: nowrap;
-  padding: 0.618rem 1.1rem;
-  border-radius: 4px;
-  background: var(--obsidian);
-  color: var(--brass-light);
-  box-shadow: var(--lit-dark), var(--cast);
-  transition: transform var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-standard);
 }
 
-.action:active {
-  transform: translateY(2px);
-  box-shadow: var(--lit-pressed);
+.cta:hover {
+  color: var(--color-on-accent);
+  background: var(--color-accent-strong);
+}
+
+/* Mobile menu button (hidden at desktop) */
+.menuButton {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border: var(--border-hairline);
+  background: transparent;
+}
+
+.menuBar {
+  width: 18px;
+  height: 2px;
+  background: var(--color-ink);
+}
+
+.sheet {
+  position: fixed;
+  inset: 4.5rem 0 0 0;
+  z-index: 60;
+  background: var(--color-canvas);
+  padding: var(--space-sm) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  overflow-y: auto;
+}
+
+.sheetLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheetLink {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: var(--border-hairline);
+}
+
+.sheetCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: var(--space-sm);
+  font-weight: 600;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  text-decoration: none;
 }
 
 @media (max-width: 760px) {
-  .navLink {
+  .nav {
     display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
   }
 }

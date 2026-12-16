@@ -2,11 +2,9 @@ import React from "react";
 import Image from "next/image";
 import { Header } from "@/components/Header";
 import { ProjectInstrument } from "@/components/ProjectInstrument";
-import { GreetingProvider, GreetingWord, LanguagePicker } from "@/components/Greeting";
 import { Dossiers, type Dossier } from "@/components/Dossiers";
-import { VfdReadout } from "@/components/VfdReadout";
-import { Falcon } from "@/components/Falcon";
-import { InteractionLayer } from "@/components/InteractionLayer";
+import { results } from "@/components/VfdReadout";
+import { ScrollChoreography } from "@/components/ScrollChoreography";
 import { ArrowRight, Download, ArrowUpRight } from "lucide-react";
 import styles from "./page.module.css";
 
@@ -15,13 +13,13 @@ const DOSSIERS: Dossier[] = [
     id: "reach",
     title: "REACH IoT telemetry pipeline",
     when: "2023 – 2025 · EU-funded, Sens Innovation / Llobeno",
-    text: "Backend architecture, database schema and live sensor-stream processing for hotel energy systems across Europe.",
+    text: "Backend, schema and live sensor-stream processing for hotel energy systems across Europe.",
     stack: "ASP.NET Core, SQL Server, REST APIs, GDPR hardening",
     schematic: { title: "REACH telemetry path", nodes: ["Hotel sensors", "Stream proc.", "ASP.NET API", "SQL Server", "Alerts"] },
     details: [
       "Designed the backend architecture and database schema for the EU-funded REACH project.",
-      "Real-time processing of sensor streams from hospitality sites, running 24/7.",
-      "Automated alerting cut manual intervention by 75% and lifted uptime by 28%.",
+      "Processed live sensor streams from hospitality sites, running 24/7.",
+      "Automated alerting cut manual work by 75% and lifted uptime by 28%.",
       "Strict GDPR compliance across stored telemetry.",
     ],
   },
@@ -35,7 +33,7 @@ const DOSSIERS: Dossier[] = [
     details: [
       "Rotating session pools keep scraping reliable against anti-bot measures.",
       "Distributed workers collect prices in parallel across portals.",
-      "Multi-worker consensus verifies a price before it is published, so one bad read never reaches a shopper.",
+      "A consensus check verifies each price before it is published.",
     ],
     link: { href: "https://prezzreali.mt", label: "Visit prezzreali.mt" },
   },
@@ -46,51 +44,53 @@ const EXPERIENCE = [
     years: "2023–25",
     role: "Full-stack developer & IoT engineer",
     org: "Sens Innovation Ltd / Llobeno Ltd · Gżira",
-    text: "IoT energy-management pipelines running 24/7 across hospitality sites on ASP.NET, SQL Server and REST APIs. Led development on the EU-funded REACH project: backend architecture, schema and real-time sensor processing, under strict GDPR compliance.",
+    text: "Ran IoT energy pipelines 24/7 across hospitality sites on ASP.NET, SQL Server and REST APIs. Led the EU-funded REACH project: backend architecture, schema and live sensor processing under GDPR.",
   },
   {
     years: "2022–23",
     role: "Digital developer & automation specialist",
     org: "Office of the Prime Minister, Servizz.gov · Valletta",
-    text: "Citizen-facing digital services across Malta and Gozo inside core government infrastructure. Automated cross-ministry onboarding and approvals with Power Automate and Power Apps, and worked with the Treasury (CFR) and MITA to resolve data inconsistencies with auditable rollback.",
+    text: "Built citizen digital services across Malta and Gozo. Automated cross-ministry approvals with Power Automate and Power Apps. Worked with the Treasury (CFR) and MITA on auditable data fixes.",
   },
   {
     years: "2020–21",
     role: "Junior full-stack software engineer",
     org: "Avantech Software Ltd (Canon) · San Ġwann",
-    text: "Enterprise applications in C#, .NET Web API and AngularJS for banking and wealth-management clients, and a secure workflow integration for the Identity Malta Public Registry using the Therefore API.",
+    text: "Built C# and .NET Web API applications for banking and wealth-management clients. Integrated the Identity Malta Public Registry through the Therefore API.",
   },
   {
     years: "2019–20",
     role: "Junior full-stack developer",
     org: "Metallform Malta Ltd · Ħal Far",
-    text: "Medical-device QA monitoring software and internal portals in C#, ASP.NET and WinForms, plus an automated payroll cheque-printing system for 1,400+ employees across three warehouses.",
+    text: "Built medical-device QA software and internal portals in C# and WinForms. Automated payroll cheque printing for 1,400+ employees across three warehouses.",
   },
 ];
 
 const CERTIFICATIONS = [
-  { name: "IBM AI Developer & Data Science Professional", detail: "Machine-learning pipelines, neural networks and generative AI, 2024" },
-  { name: "Google Project Management Professional", detail: "6 ECTS equivalent, Agile/Scrum and governance, Coursera 2024" },
-  { name: "Google IT Support Professional Certificate", detail: "240 hours, Linux administration and networking, 2024" },
-  { name: "Microsoft Power Platform & RPA Automation", detail: "Accredited CPE: Power Apps, Power Automate cloud and desktop RPA, KPMG Academy" },
-  { name: "GDPR for Data Protection Officers", detail: "MQF Level 4 (1 ECTS), Jobsplus / MFHEA, 2024" },
-  { name: "Maltese Language & Culture Integration", detail: "Distinction (85%), University of Malta / Ministry for Justice" },
+  { name: "IBM AI Developer & Data Science Professional", detail: "Machine-learning pipelines, neural networks and generative AI. 2024." },
+  { name: "Google Project Management Professional", detail: "6 ECTS equivalent, Agile/Scrum and governance. Coursera 2024." },
+  { name: "Google IT Support Professional Certificate", detail: "240 hours, Linux administration and networking. 2024." },
+  { name: "Microsoft Power Platform & RPA Automation", detail: "Accredited CPE: Power Apps, Power Automate cloud and desktop RPA. KPMG Academy." },
+  { name: "GDPR for Data Protection Officers", detail: "MQF Level 4 (1 ECTS). Jobsplus / MFHEA, 2024." },
+  { name: "Maltese Language & Culture Integration", detail: "Distinction (85%). University of Malta / Ministry for Justice." },
 ];
 
 const FACTS = [
-  { term: "Work rights", value: "EU family member, unrestricted EU/EEA work rights" },
-  { term: "Languages", value: "English (C2), Italian (B2), Maltese (B1), French and Arabic (native)" },
-  { term: "Primary stack", value: "Python, C# / .NET, TypeScript, FastAPI, PostgreSQL, Docker" },
-  { term: "Disability registration", value: "Jobsplus Reg. No. 10363, permanent (Act 1995)" },
+  { term: "Work rights", value: "EU family member, unrestricted EU/EEA work rights." },
+  { term: "Languages", value: "English (C2), Italian (B2), Maltese (B1), French and Arabic (native)." },
+  { term: "Primary stack", value: "Python, C# / .NET, TypeScript, FastAPI, PostgreSQL, Docker." },
+  { term: "Disability registration", value: "Jobsplus Reg. No. 10363, permanent (Act 1995)." },
 ];
 
-function SectionHead({ index, id, children }: { index: string; id: string; children: React.ReactNode }) {
+const NAV_SECTIONS = [
+  { href: "#work", label: "Work" },
+  { href: "#experience", label: "Experience" },
+  { href: "#credentials", label: "Credentials" },
+];
+
+function SectionHead({ children, id }: { children: React.ReactNode; id: string }) {
   return (
-    <div className={`${styles.head} reveal`}>
-      <span className={styles.index} aria-hidden="true">
-        <span className={styles.node} />
-        <span className={styles.num}>{index}</span>
-      </span>
+    <div className={styles.sectionHead}>
       <h2 id={id} className={styles.h2}>
         {children}
       </h2>
@@ -98,218 +98,232 @@ function SectionHead({ index, id, children }: { index: string; id: string; child
   );
 }
 
-function StepDivider() {
-  return (
-    <div className={styles.divider} aria-hidden="true">
-      <span />
-      <svg viewBox="0 0 56 20" className={styles.chevron}>
-        <path d="M0 10H14L20 4H36L42 10H56M20 16H36M24 10H32" />
-        <path d="M28 2 34 10 28 18 22 10Z" className={styles.chevronFill} />
-      </svg>
-      <span />
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <div id="top" className={styles.page}>
-      <InteractionLayer />
+      <span className={styles.scrollRail} data-anim="rail" aria-hidden="true" />
       <Header />
 
-      <main className={styles.main}>
-        <div className={styles.spine} aria-hidden="true" />
-
-        <GreetingProvider>
-          <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="hero-title">
-            <h1 id="hero-title" className={styles.heroTitle}>
-              <span className={styles.srOnly}>Hello, </span>
-              <GreetingWord />
-              <span className={styles.heroName}>I’m Saad Lamkadam.</span>
+      <main id="main" className={styles.main}>
+        <ScrollChoreography />
+        {/* 1. Masthead hero — 7/5 asymmetric split, one primary CTA in the first viewport. */}
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <div className={styles.heroCopy}>
+            <h1 id="hero-title" className={styles.heroTitle} data-anim="hero">
+              Hello, I’m Saad Lamkadam.
             </h1>
-
-            <div className={styles.heroBody}>
-              <div className={styles.heroText}>
-                <p className={styles.statement}>
-                  Software and AI systems engineer in Gżira, Malta. Seven years building backends that
-                  cannot stop: hotel energy telemetry, government workflows and a 24/7 trading engine.
-                </p>
-
-                <div className={styles.actions}>
-                  <a href="#work" className={styles.primary} data-sheen>
-                    See the work
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </a>
-                  <a
-                    href="/Saad_Lamkadam_Europass_CV.pdf"
-                    download="Saad_Lamkadam_Europass_CV.pdf"
-                    className={styles.secondary}
-                  >
-                    Download CV (PDF)
-                    <Download size={17} aria-hidden="true" />
-                  </a>
-                </div>
-
-                <LanguagePicker />
-              </div>
-
-              <figure className={styles.portrait}>
-                <div className={styles.frame}>
-                  <span className={`${styles.step} ${styles.sTl}`} aria-hidden="true" />
-                  <span className={`${styles.step} ${styles.sTr}`} aria-hidden="true" />
-                  <span className={`${styles.step} ${styles.sBl}`} aria-hidden="true" />
-                  <span className={`${styles.step} ${styles.sBr}`} aria-hidden="true" />
-                  <div className={styles.mat}>
-                    <Image
-                      src="/saad_lamkadam_portrait.png"
-                      alt="Portrait of Saad Lamkadam"
-                      width={800}
-                      height={800}
-                      priority
-                      sizes="(max-width: 760px) 100vw, 40vw"
-                    />
-                  </div>
-                </div>
-                <figcaption>Gżira, Malta · unrestricted EU/EEA work rights</figcaption>
-              </figure>
+            <p className={styles.statement} data-anim="hero">
+              Software and AI systems engineer in Gżira, Malta. Seven years building backends that cannot stop:
+              hotel energy telemetry, government workflows and a 24/7 trading engine.
+            </p>
+            <div className={styles.actions} data-anim="hero">
+              <a href="#contact" className={styles.primary} data-anim="magnetic">
+                Get in touch
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a href="#work" className={styles.secondary}>
+                See the work
+              </a>
+              <a href="/Saad_Lamkadam_Europass_CV.pdf" download="Saad_Lamkadam_Europass_CV.pdf" className={styles.tertiary}>
+                Download CV (PDF)
+                <Download size={17} aria-hidden="true" />
+              </a>
             </div>
-          </section>
-        </GreetingProvider>
+          </div>
 
-        <section id="work" className={`${styles.work} shutter`} aria-labelledby="work-title">
-          <div className={styles.wrap}>
-            <SectionHead index="01" id="work-title">
-              Systems in production
-            </SectionHead>
+          <figure className={styles.heroFigure} data-anim="hero">
+            <Image
+              src="/saad_lamkadam_portrait.png"
+              alt="Portrait of Saad Lamkadam"
+              width={800}
+              height={800}
+              priority
+              sizes="(max-width: 860px) 100vw, 40vw"
+            />
+            <figcaption>Gżira, Malta · unrestricted EU/EEA work rights</figcaption>
+          </figure>
+        </section>
 
-            <article className={styles.feature}>
-              <div className={`${styles.featureText} reveal`}>
-                <h3 className={styles.featureTitle}>ClawQuant trade execution engine</h3>
-                <p className={styles.when}>2024 – present · Algorithmic trading and risk</p>
-                <p className={styles.workText}>
-                  A 24/7 autonomous execution engine for crypto perpetuals: deterministic circuit breakers,
-                  strict drawdown stops and sub-second signal dispatch, with every order passing a risk gate
-                  before it reaches the exchange.
-                </p>
-                <p className={styles.stack}>Python 3.12, FastAPI, AsyncIO, Docker, Bybit UTA</p>
-                <a
-                  href="https://github.com/saad-lamkadam"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.darkLink}
-                >
-                  Code on GitHub
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
+        {/* 2. Proof ledger — sourced evidence, no fabricated stats. */}
+        <section className={styles.proof} aria-labelledby="proof-title">
+          <SectionHead id="proof-title">What the record shows</SectionHead>
+          <dl className={styles.ledger} data-anim="reveal">
+            {results.map((r) => (
+              <div key={r.label} className={styles.ledgerRow} data-anim="row">
+                <dt>{r.label}</dt>
+                <dd>
+                  {r.value}
+                  <span className={styles.source}>Source: {r.source}.</span>
+                </dd>
               </div>
-              <div className={styles.featureUi}>
-                <ProjectInstrument />
-              </div>
-            </article>
+            ))}
+          </dl>
+        </section>
 
-            <div className={styles.dossiers}>
-              <Dossiers items={DOSSIERS} />
+        {/* 3. What I do — alternating editorial rows. */}
+        <section id="work" className={styles.work} aria-labelledby="work-title">
+          <SectionHead id="work-title">Systems in production</SectionHead>
+
+          <article className={styles.featureRow} data-anim="reveal">
+            <div className={styles.featureCopy}>
+              <h3 className={styles.featureTitle}>ClawQuant trade execution engine</h3>
+              <p className={styles.when}>2024 – present · Algorithmic trading and risk</p>
+              <p className={styles.workText}>
+                A 24/7 engine for crypto perpetuals. Deterministic circuit breakers, strict drawdown stops and
+                sub-second dispatch. Every order passes a risk gate before it reaches the exchange.
+              </p>
+              <p className={styles.stack}>Python 3.12, FastAPI, AsyncIO, Docker, Bybit UTA</p>
+              <a href="https://github.com/saad-lamkadam" target="_blank" rel="noopener noreferrer" className={styles.darkLink}>
+                Code on GitHub
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
             </div>
+            <div className={styles.featureUi} data-anim="instrument">
+              <ProjectInstrument />
+            </div>
+          </article>
+
+          <div className={styles.dossiers} data-anim="reveal">
+            <Dossiers items={DOSSIERS} />
           </div>
         </section>
 
-        <section className={styles.results} aria-labelledby="results-title">
-          <div className={styles.wrap}>
-            <SectionHead index="02" id="results-title">
-              What changed once it shipped
-            </SectionHead>
-            <div className={`${styles.readouts} reveal`}>
-              <VfdReadout value={75} suffix="%" label="less manual intervention on hotel energy sites, from automated alerting" />
-              <VfdReadout value={28} suffix="%" label="more uptime on the same IoT sensor network" />
-              <VfdReadout value={30} suffix="%" label="shorter processing delays across ministry approval workflows" />
-              <VfdReadout value={1400} suffix="+" label="employees paid by the automated payroll printing system" />
-            </div>
-          </div>
+        {/* 4. Pacing break — typographic pause. */}
+        <figure className={styles.pullQuote} data-anim="quote">
+          <blockquote>Backends that cannot stop. Built to be measured, not a demo.</blockquote>
+          <figcaption>— Saad Lamkadam</figcaption>
+        </figure>
+
+        {/* 5. Evidence — measured outcomes with source column. */}
+        <section id="education" className={styles.results} aria-labelledby="results-title">
+          <SectionHead id="results-title">What changed once it shipped</SectionHead>
+          <dl className={styles.resultLedger} data-anim="reveal">
+            {results.map((r) => (
+              <div key={r.label} className={styles.resultRow} data-anim="row">
+                <dt data-count={r.value}>{r.value}</dt>
+                <dd>
+                  {r.label}
+                  <span className={styles.source}>Source: {r.source}.</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <section id="experience" className={`${styles.wrap} ${styles.experience} shutter`} aria-labelledby="exp-title">
-          <SectionHead index="03" id="exp-title">
-            Seven years, four teams
-          </SectionHead>
-          <ol className={styles.ledger}>
+        {/* 6. Experience + credentials. */}
+        <section id="experience" className={styles.experience} aria-labelledby="exp-title">
+          <SectionHead id="exp-title">Seven years, four teams</SectionHead>
+          <ol className={styles.ledgerList} data-anim="reveal">
             {EXPERIENCE.map((e) => (
-              <li key={e.years} className={`${styles.ledgerRow} reveal`}>
+              <li key={e.years} className={styles.expRow}>
                 <span className={styles.years}>{e.years}</span>
                 <div>
                   <h3 className={styles.role}>{e.role}</h3>
                   <p className={styles.plate}>{e.org}</p>
                 </div>
-                <p className={styles.ledgerText}>{e.text}</p>
+                <p className={styles.expText}>{e.text}</p>
               </li>
             ))}
           </ol>
-          <StepDivider />
         </section>
 
-        <section id="credentials" className={`${styles.credentials} shutter`} aria-labelledby="cred-title">
-          <div className={styles.wrap}>
-            <SectionHead index="04" id="cred-title">
-              Credentials and work rights
-            </SectionHead>
-            <div className={styles.credGrid}>
-              <ul className={`${styles.certs} reveal`}>
-                {CERTIFICATIONS.map((c) => (
-                  <li key={c.name}>
-                    <h3 className={styles.certName}>{c.name}</h3>
-                    <p className={styles.certDetail}>{c.detail}</p>
-                  </li>
-                ))}
-              </ul>
-              <dl className={`${styles.facts} reveal`}>
-                {FACTS.map((f) => (
-                  <div key={f.term}>
-                    <dt>{f.term}</dt>
-                    <dd>{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+        <section id="credentials" className={styles.credentials} aria-labelledby="cred-title">
+          <SectionHead id="cred-title">Credentials and work rights</SectionHead>
+          <div className={styles.credGrid} data-anim="reveal">
+            <ul className={styles.certs}>
+              {CERTIFICATIONS.map((c) => (
+                <li key={c.name}>
+                  <h3 className={styles.certName}>{c.name}</h3>
+                  <p className={styles.certDetail}>{c.detail}</p>
+                </li>
+              ))}
+            </ul>
+            <dl className={styles.facts}>
+              {FACTS.map((f) => (
+                <div key={f.term}>
+                  <dt>{f.term}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        <section id="contact" className={`${styles.contact} shutter`} aria-labelledby="contact-title">
-          <div className={styles.wrap}>
-            <div className={styles.contactGrid}>
-              <div className="reveal">
-                <SectionHead index="05" id="contact-title">
-                  Write to me
-                </SectionHead>
-                <p className={styles.contactIntro}>
-                  For engineering roles, architecture advice or consulting work.
-                </p>
-                <a href="mailto:saad.lamkadam@gmail.com" className={styles.email}>
-                  saad.lamkadam@gmail.com
-                </a>
-                <ul className={styles.contactLinks}>
-                  <li>
-                    <a href="tel:+35699971955">+356 9997 1955</a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/saad-lamkadam" target="_blank" rel="noopener noreferrer">
-                      GitHub
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://credly.com/users/saad-lamkadam" target="_blank" rel="noopener noreferrer">
-                      Credly
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <Falcon className={styles.contactFalcon} />
-            </div>
+        {/* 7. Primary conversion section — restate the offer with one next step. */}
+        <section id="contact" className={styles.conversion} aria-labelledby="contact-title">
+          <h2 id="contact-title" className={styles.h2}>
+            Have a backend that cannot stop?
+          </h2>
+          <p className={styles.conversionLead}>
+            I take engineering roles, architecture reviews and consulting work. Write to me and I reply within two
+            working days.
+          </p>
+          <div className={styles.actions}>
+            <a href="mailto:saad.lamkadam@gmail.com" className={styles.primary} data-anim="magnetic">
+              Get in touch
+            </a>
+            <a href="tel:+35699971955" className={styles.secondary}>
+              Call +356 9997 1955
+            </a>
           </div>
-          <footer className={`${styles.wrap} ${styles.footer}`}>
-            <span>© 2026 Saad (Jake) Lamkadam</span>
-            <span>Gżira, Malta</span>
-          </footer>
+          <ul className={styles.contactLinks}>
+            <li>
+              <a href="https://github.com/saad-lamkadam" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://credly.com/users/saad-lamkadam" target="_blank" rel="noopener noreferrer">
+                Credly
+              </a>
+            </li>
+          </ul>
         </section>
       </main>
+
+      {/* 8. Colophon footer — real details only. */}
+      <footer className={styles.colophon}>
+        <div className={styles.colophonGrid}>
+          <div>
+            <p className={styles.colophonName}>Saad (Jake) Lamkadam</p>
+            <address className={styles.colophonAddress}>
+              Gżira, Malta
+              <br />
+              <a href="mailto:saad.lamkadam@gmail.com">saad.lamkadam@gmail.com</a>
+            </address>
+          </div>
+          <nav aria-label="Footer">
+            <h2 className={styles.colophonHeading}>Sections</h2>
+            <ul>
+              {NAV_SECTIONS.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href}>{s.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <h2 className={styles.colophonHeading}>Elsewhere</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/saad-lamkadam" target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href="https://credly.com/users/saad-lamkadam" target="_blank" rel="noopener noreferrer">
+                  Credly
+                </a>
+              </li>
+              <li>
+                <a href="/Saad_Lamkadam_Europass_CV.pdf" download="Saad_Lamkadam_Europass_CV.pdf">
+                  CV (PDF)
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

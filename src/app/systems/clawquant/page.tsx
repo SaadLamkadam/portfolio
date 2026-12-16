@@ -16,10 +16,10 @@ export default function ClawQuantDossier() {
     <div className={styles.page}>
       <Header />
 
-      <main className={styles.main}>
+      <main id="main" className={styles.main}>
         <div className={styles.container}>
           <Link href="/#work" className={styles.backLink}>
-            <ArrowLeft size={16} />
+            <ArrowLeft size={16} aria-hidden="true" />
             <span>Return to Systems Index</span>
           </Link>
 
@@ -37,7 +37,7 @@ export default function ClawQuantDossier() {
 
           <div className={styles.schematicBox}>
             <h2 className={styles.boxTitle}>
-              <GitBranch size={16} className={styles.boxIcon} />
+              <GitBranch size={16} className={styles.boxIcon} aria-hidden="true" />
               <span>Data Pipeline & Risk Invariant Topology</span>
             </h2>
             <div className={styles.schematicWrapper}>
@@ -52,7 +52,7 @@ export default function ClawQuantDossier() {
           <div className={styles.specsGrid}>
             <div className={styles.specCard}>
               <h3 className={styles.cardHeading}>
-                <ShieldCheck size={16} className={styles.cardIcon} />
+                <ShieldCheck size={16} className={styles.cardIcon} aria-hidden="true" />
                 <span>Deterministic Risk Gates</span>
               </h3>
               <p className={styles.cardText}>
@@ -64,7 +64,7 @@ export default function ClawQuantDossier() {
 
             <div className={styles.specCard}>
               <h3 className={styles.cardHeading}>
-                <Cpu size={16} className={styles.cardIcon} />
+                <Cpu size={16} className={styles.cardIcon} aria-hidden="true" />
                 <span>Sub-150ms Execution Loop</span>
               </h3>
               <p className={styles.cardText}>
@@ -75,7 +75,7 @@ export default function ClawQuantDossier() {
 
             <div className={styles.specCard}>
               <h3 className={styles.cardHeading}>
-                <Terminal size={16} className={styles.cardIcon} />
+                <Terminal size={16} className={styles.cardIcon} aria-hidden="true" />
                 <span>Atomic State Persistence</span>
               </h3>
               <p className={styles.cardText}>
@@ -87,7 +87,7 @@ export default function ClawQuantDossier() {
 
           <div className={styles.codeSection}>
             <h2 className={styles.boxTitle}>
-              <Terminal size={16} className={styles.boxIcon} />
+              <Terminal size={16} className={styles.boxIcon} aria-hidden="true" />
               <span>Deterministic Gate Invariant (Sanitized Core)</span>
             </h2>
             <pre className={styles.codeBlock}>
@@ -118,8 +118,8 @@ def evaluate_order(intent: OrderIntent, thresholds: RiskThresholds) -> tuple[boo
               rel="noopener noreferrer"
               className={styles.ctaButton}
             >
-              <span>Inspect Source on GitHub</span>
-              <ExternalLink size={14} />
+              <span>Read the ClawQuant source on GitHub</span>
+              <ExternalLink size={14} aria-hidden="true" />
             </a>
           </footer>
         </div>
