@@ -35,12 +35,14 @@
   --font-display: var(--font-archivo, "Archivo"), system-ui, sans-serif;
   --font-body: var(--font-archivo, "Archivo"), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono, "IBM Plex Mono"), ui-monospace, monospace;
-  --type-base: 17px;
+  /* Type scale — relative (rem) so it follows the user's browser text size.
+   * At the 16px default root: 17px base, 24px h3, 17px body, 13px label. */
+  --type-base: 1.0625rem; /* 17px */
   --type-display: clamp(3rem, 7vw, 6.5rem);
   --type-h2: clamp(2rem, 4vw, 3.25rem);
-  --type-h3: 1.5rem;
-  --type-body: 1.0625rem;
-  --type-label: 0.8125rem;
+  --type-h3: 1.5rem; /* 24px */
+  --type-body: 1.0625rem; /* 17px */
+  --type-label: 0.8125rem; /* 13px */
 
   /* Spacing — 4px base, section rhythm */
   --space-3xs: 4px;

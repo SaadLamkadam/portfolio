@@ -380,6 +380,9 @@ export default function Home() {
               <li>
                 <a href="/privacy">Privacy</a>
               </li>
+              <li>
+                <a href="/accessibility">Accessibility</a>
+              </li>
             </ul>
           </div>
         </div>

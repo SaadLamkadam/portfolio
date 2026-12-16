@@ -33,6 +33,14 @@ export default function PrivacyPage() {
             </li>
           </ul>
 
+          <h2>Cookies</h2>
+          <p>
+            This site sets no cookies. Vercel Analytics is cookie-less: it counts page views and referrers in
+            aggregate and does not store an identifier on your device. Because no cookies are set, there is no
+            cookie-consent banner — there is nothing to consent to. Any cookies you see in your browser belong to
+            other sites or to your own extensions, not to this one.
+          </p>
+
           <h2>What is not collected</h2>
           <ul>
             <li>No advertising or third-party tracking scripts.</li>
