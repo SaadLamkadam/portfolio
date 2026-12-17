@@ -131,6 +131,20 @@ export function ScrollChoreography() {
         });
       }
 
+      /* 6b. Text-mask reveal: the accent copy wipes across the quote as it scrolls. */
+      const mask = document.querySelector<HTMLElement>('[data-anim="quote-mask"]');
+      if (mask) {
+        gsap.fromTo(
+          mask,
+          { clipPath: "inset(0 100% 0 0)" },
+          {
+            clipPath: "inset(0 0% 0 0)",
+            ease: "none",
+            scrollTrigger: { trigger: mask, start: "top 78%", end: "top 42%", scrub: 0.4 },
+          },
+        );
+      }
+
       /* 7. Top progress rail: thin accent line tied to scroll position. */
       const rail = document.querySelector<HTMLElement>('[data-anim="rail"]');
       if (rail) {

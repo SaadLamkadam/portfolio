@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { Schematic } from "./Schematic";
+import { DossierHoverPreview } from "./DossierHoverPreview";
 import styles from "./Dossiers.module.css";
 
 export type Dossier = {
@@ -25,7 +26,8 @@ export function Dossiers({ items }: { items: Dossier[] }) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className={styles.list}>
+    <div className={styles.list} data-dossier-group>
+      <DossierHoverPreview />
       {items.map((d) => {
         const isOpen = open === d.id;
         const dimmed = open !== null && !isOpen;
@@ -33,10 +35,20 @@ export function Dossiers({ items }: { items: Dossier[] }) {
           <motion.article
             key={d.id}
             className={styles.dossier}
+            data-dossier
             data-cursor={isOpen ? "Close" : "Open"}
             animate={{ opacity: dimmed ? 0.55 : 1 }}
             transition={{ duration: reduceMotion ? 0 : 0.22 }}
           >
+            {/* Floating hover preview: the card's own schematic, revealed on hover. */}
+            <div className={styles.hoverPreview} data-hover-preview aria-hidden="true">
+              <Schematic
+                title={d.schematic.title}
+                nodes={d.schematic.nodes}
+                gate={d.schematic.gate}
+                tone="dark"
+              />
+            </div>
             <h3 className={styles.title}>{d.title}</h3>
             <p className={styles.when}>{d.when}</p>
             <p className={styles.text}>{d.text}</p>

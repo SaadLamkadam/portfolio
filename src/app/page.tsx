@@ -210,9 +210,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. Pacing break — typographic pause. */}
+        {/* 4. Pacing break — typographic pause with a scroll-scrubbed text-mask reveal. */}
         <figure className={styles.pullQuote} data-anim="quote">
-          <blockquote>Backends that cannot stop. Built to be measured, not a demo.</blockquote>
+          <blockquote className={styles.quoteText}>
+            <span className={styles.quoteBase}>Backends that cannot stop. Built to be measured, not a demo.</span>
+            <span className={styles.quoteMask} data-anim="quote-mask" aria-hidden="true">
+              Backends that cannot stop. Built to be measured, not a demo.
+            </span>
+          </blockquote>
           <figcaption>— Saad Lamkadam</figcaption>
         </figure>
 

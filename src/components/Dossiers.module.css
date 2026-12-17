@@ -7,11 +7,35 @@
 }
 
 .dossier {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
   padding: var(--space-sm);
   border-top: 2px solid var(--color-band-fg);
+}
+
+/* Floating hover preview: the card's schematic, positioned at the pointer. */
+.hoverPreview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: min(420px, 70vw);
+  padding: var(--space-xs);
+  background: var(--color-band-bg);
+  border: 1px solid var(--color-band-rule);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+.hoverPreview svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .title {

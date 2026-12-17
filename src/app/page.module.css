@@ -327,6 +327,29 @@
   letter-spacing: -0.02em;
 }
 
+/* Text-mask reveal: the base quote in ink, an accent copy clipped in as you scroll. */
+.quoteText {
+  position: relative;
+}
+
+.quoteBase {
+  color: var(--color-muted);
+}
+
+.quoteMask {
+  position: absolute;
+  inset: 0;
+  color: var(--color-accent);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quoteMask {
+    clip-path: none;
+  }
+}
+
 .pullQuote figcaption {
   margin-top: var(--space-sm);
   font-family: var(--font-mono, ui-monospace, monospace);
