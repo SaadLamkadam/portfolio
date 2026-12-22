@@ -341,6 +341,20 @@ export default function Home() {
                   <dd>{f.value}</dd>
                 </div>
               ))}
+              <div>
+                <dt>Verification</dt>
+                <dd>
+                  <a
+                    href="https://www.credly.com/users/saad-lamkadam"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.darkLink}
+                  >
+                    Verify 21 Google and IBM badges on Credly
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
             </dl>
           </div>
         </section>

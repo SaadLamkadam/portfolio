@@ -44,6 +44,7 @@ const JSON_LD = {
       "knowsLanguage": ["ar", "en", "fr", "it", "mt"],
       "sameAs": [
         "https://github.com/SaadLamkadam",
+        "https://www.credly.com/users/saad-lamkadam",
       ],
       "alumniOf": {
         "@type": "CollegeOrUniversity",
