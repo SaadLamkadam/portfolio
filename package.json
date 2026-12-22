@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "sync-cv": "node scripts/sync-cv.mjs",
+    "prebuild": "node scripts/sync-cv.mjs",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
@@ -15,7 +17,7 @@
     "lenis": "^1.3.31",
     "lucide-react": "^1.60.0",
     "motion": "^14.4.0",
-    "next": "16.4.2",
+    "next": "^16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "three": "^0.187.0"
@@ -26,7 +28,7 @@
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "^16.5.3",
     "typescript": "^5"
   }
 }
