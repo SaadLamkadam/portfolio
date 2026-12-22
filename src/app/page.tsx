@@ -103,8 +103,9 @@ const EXPERIENCE = [
 ];
 
 const CERTIFICATIONS = [
-  { name: "Google Project Management Professional Certificate", detail: "6 ECTS equivalent. Google / Coursera, May 2024." },
-  { name: "IBM AI Developer and Data Science Professional Certificate", detail: "IBM / Coursera, April 2024." },
+  { name: "IBM AI Developer Professional Certificate", detail: "IBM / Coursera, July 2025 (part of 21 verified Google and IBM Credly badges)." },
+  { name: "Google IT Support Professional Certificate", detail: "5 ECTS equivalent, Systems and Operations. Google / Coursera, July 2025." },
+  { name: "Google Project Management Professional Certificate", detail: "6 ECTS equivalent, Agile Delivery and Stakeholder Governance. Google / Coursera, June 2025." },
   { name: "GDPR for the Data Protection Officer", detail: "MQF Level 4, 1 ECTS. Jobsplus / MFHEA, January 2024." },
   { name: "Microsoft Power Platform: Power Apps and Power Automate", detail: "KPMG Learning Academy, July 2022 (historical certification, not current primary focus)." },
   { name: "VET Award in Front-End Web Development", detail: "MQF / EQF Level 5. ICE Malta, 2022." },

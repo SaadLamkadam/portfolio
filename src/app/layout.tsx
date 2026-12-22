@@ -50,8 +50,9 @@ const JSON_LD = {
         "name": "University of the People",
       },
       "hasCredential": [
-        "Google Project Management Professional Certificate",
-        "IBM AI Developer and Data Science Professional Certificate",
+        "IBM AI Developer Professional Certificate (July 2025)",
+        "Google IT Support Professional Certificate (July 2025)",
+        "Google Project Management Professional Certificate (June 2025)",
         "GDPR for the Data Protection Officer (MQF Level 4, 1 ECTS)",
         "Microsoft Power Platform (Power Apps and Power Automate, historical 2022)",
         "VET Award in Front-End Web Development (MQF / EQF Level 5)",
