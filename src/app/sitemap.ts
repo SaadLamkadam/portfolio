@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://saadlamkadam.vercel.app";
 
 // Bump when the site content materially changes; keeps lastmod honest.
-const LAST_MODIFIED = new Date("2026-12-16");
+const LAST_MODIFIED = new Date("2026-12-22");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
