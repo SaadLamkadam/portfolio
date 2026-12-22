@@ -6,9 +6,9 @@ import { ArrowLeft, Zap, Shield, Database, Activity } from "lucide-react";
 import styles from "../clawquant/dossier.module.css";
 
 export const metadata = {
-  title: "REACH IoT Telemetry Platform Dossier — Saad Lamkadam",
+  title: "REACH IoT Telemetry Platform Dossier | Saad Lamkadam",
   description:
-    "Architectural deep-dive: EU-funded real-time energy management telemetry across hospitality sites using ASP.NET Core & SQL Server.",
+    "Architectural deep dive: EU-funded real-time telemetry across hospitality sites using ASP.NET Core, SQL Server, Azure, and MQTT brokers.",
 };
 
 export default function ReachIotDossier() {
@@ -26,12 +26,12 @@ export default function ReachIotDossier() {
           <header className={styles.header}>
             <div className={styles.badgeRow}>
               <span className={styles.badge}>EU-FUNDED INITIATIVE · REACH PROJECT</span>
-              <span className={styles.badgeDate}>2023 — 2025</span>
+              <span className={styles.badgeDate}>JUNE 2023 TO SEP 2025</span>
             </div>
             <h1 className={styles.title}>REACH IoT Energy Telemetry Platform</h1>
             <p className={styles.lead}>
-              Architected backend telemetry ingestion, database schema, and live sensor stream processing for hotel
-              energy systems across Europe, operating 24/7 under strict GDPR isolation boundaries.
+              Architected backend telemetry ingestion, database schema, Azure VM/IIS hosting, and MQTT broker pipelines
+              for hotel energy systems across Europe, operating 24/7 under per-site isolation and encryption.
             </p>
           </header>
 

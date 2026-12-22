@@ -14,23 +14,23 @@ export type Result = {
 export const results: Result[] = [
   {
     value: "75%",
-    label: "less manual intervention on hotel energy sites",
-    source: "REACH project, 2023–25",
+    label: "less manual triage on hosted IoT telemetry",
+    source: "REACH project, June 2023 to Sep 2025",
   },
   {
     value: "28%",
-    label: "more uptime on the same IoT sensor network",
-    source: "REACH project, 2023–25",
+    label: "lower operational downtime on the same IoT network",
+    source: "REACH project, June 2023 to Sep 2025",
   },
   {
     value: "30%",
     label: "shorter processing delays across ministry approval workflows",
-    source: "Office of the Prime Minister, 2022–23",
+    source: "Office of the Prime Minister, Jan to Dec 2022",
   },
   {
     value: "1,400+",
-    label: "employees paid by the automated payroll printing system",
-    source: "Metallform Malta, 2019–20",
+    label: "employees served by automated payroll printing and QA portals",
+    source: "Metallform Malta, Apr 2019 to Nov 2020",
   },
 ];
 

@@ -19,9 +19,9 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const TITLE = "Saad Lamkadam — Software & AI Systems Engineer";
+const TITLE = "Saad Lamkadam | Senior Full-Stack and IoT Engineer";
 const DESCRIPTION =
-  "Saad Lamkadam: full-stack and IoT engineer in Malta. 7 years of hospital-grade telemetry, government automation and trading systems.";
+  "Saad Lamkadam: senior full-stack and IoT engineer in Gzira, Malta. C#/.NET, Python, Azure, and MQTT telemetry, certified by Google and IBM, degree in progress at UoPeople.";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://saadlamkadam.vercel.app";
 
 // Structured data: Person + Organization for rich results and entity clarity.
@@ -32,9 +32,8 @@ const JSON_LD = {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       "name": "Saad (Jake) Lamkadam",
-      "jobTitle": "Software & AI Systems Engineer",
+      "jobTitle": "Senior Full-Stack and IoT Engineer",
       "email": "mailto:saad.lamkadam@gmail.com",
-      "telephone": "+356 9997 1955",
       "url": SITE_URL,
       "image": `${SITE_URL}/assets/og/home.png`,
       "address": {
@@ -42,21 +41,21 @@ const JSON_LD = {
         "addressLocality": "Gżira",
         "addressCountry": "MT",
       },
-      "knowsLanguage": ["en", "mt", "it", "fr", "ar"],
+      "knowsLanguage": ["ar", "en", "fr", "it", "mt"],
       "sameAs": [
         "https://github.com/SaadLamkadam",
-        "https://credly.com/users/saad-lamkadam",
+        "https://www.credly.com/users/saad-lamkadam",
       ],
       "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "University of the People",
       },
       "hasCredential": [
-        "IBM AI Developer & Data Science Professional",
-        "Google Project Management Professional",
-        "Google IT Support Professional Certificate",
-        "Microsoft Power Platform & RPA Automation",
-        "GDPR for Data Protection Officers",
+        "Google Project Management Professional Certificate",
+        "IBM AI Developer and Data Science Professional Certificate",
+        "GDPR for the Data Protection Officer (MQF Level 4, 1 ECTS)",
+        "Microsoft Power Platform (Power Apps and Power Automate, historical 2022)",
+        "VET Award in Front-End Web Development (MQF / EQF Level 5)",
       ],
     },
     {
@@ -84,15 +83,15 @@ const JSON_LD = {
           "name": "What roles is Saad Lamkadam available for?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Senior full-stack and IoT engineering roles, architecture reviews and consulting. Based in Gżira, Malta, with unrestricted EU/EEA work rights.",
+            "text": "Senior full-stack and IoT engineering roles, architecture reviews, and consulting. Based in Gzira, Malta, with unrestricted EU/EEA work rights.",
           },
         },
         {
           "@type": "Question",
-          "name": "How many years of experience does Saad Lamkadam have?",
+          "name": "How much experience does Saad Lamkadam have?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Seven years across IoT telemetry, government automation and trading systems, including the EU-funded REACH project and a 24/7 algorithmic trading engine.",
+            "text": "Building production software since April 2019 across IoT telemetry (including the EU-funded REACH project), government workflow systems, document APIs, and simulation pipelines.",
           },
         },
         {
@@ -100,7 +99,7 @@ const JSON_LD = {
           "name": "How can I contact Saad Lamkadam?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Email saad.lamkadam@gmail.com or call +356 9997 1955. Replies within two working days.",
+            "text": "Email saad.lamkadam@gmail.com. Replies within two working days.",
           },
         },
       ],
@@ -127,7 +126,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "/",
-    images: [{ url: "/assets/og/home.png", width: 1200, height: 630, alt: "Saad Lamkadam — Software & AI Systems Engineer" }],
+    images: [{ url: "/assets/og/home.png", width: 1200, height: 630, alt: "Saad Lamkadam Senior Full-Stack and IoT Engineer" }],
   },
   twitter: {
     card: "summary_large_image",

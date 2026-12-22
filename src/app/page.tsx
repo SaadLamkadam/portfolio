@@ -14,74 +14,107 @@ const DOSSIERS: Dossier[] = [
   {
     id: "reach",
     title: "REACH IoT telemetry pipeline",
-    when: "2023 – 2025 · EU-funded, Sens Innovation / Llobeno",
-    text: "Backend, schema and live sensor data for hotel energy systems across Europe.",
-    stack: "ASP.NET Core, SQL Server, REST APIs, GDPR hardening",
-    schematic: { title: "REACH telemetry path", nodes: ["Hotel sensors", "Stream proc.", "ASP.NET API", "SQL Server", "Alerts"] },
+    when: "June 2023 to Sep 2025 · EU-funded, SENS Innovation / Llobeno",
+    text: "Backend, Azure hosting, MQTT brokers, and live sensor data for hotel energy systems across Europe.",
+    stack: "ASP.NET Core, SQL Server, MQTT, Azure, IIS, Linux/Windows",
+    schematic: { title: "REACH telemetry path", nodes: ["Hotel sensors", "MQTT broker", "ASP.NET API", "SQL Server", "Alerts"] },
     details: [
-      "Designed the backend and database schema for the EU-funded REACH project.",
-      "Processed live sensor data from hotel sites, running 24/7.",
-      "Automated alerting cut manual work by 75% and lifted uptime by 28%.",
-      "Strict GDPR compliance across stored telemetry.",
+      "Designed backend architecture and database schema for the EU-funded REACH project.",
+      "Automated threshold alerting reduced manual triage by 75% and operational downtime by 28%.",
+      "Managed Azure infrastructure, Windows and Linux VMs, IIS servers, and custom domain routing.",
+      "Secured hosted IoT environments with per-site isolation, IP restrictions, and encryption in transit and at rest.",
+    ],
+    link: { href: "/systems/reach-iot", label: "Read REACH dossier" },
+  },
+  {
+    id: "sayso",
+    title: "Sayso social skill mentor",
+    when: "2025 to Current · Private web app",
+    text: "Interactive social skill mentor and communication training web application audited at a 99/100 DesignLens Pro score.",
+    stack: "Next.js, TypeScript, CSS Modules, Accessibility-first UI",
+    schematic: { title: "Sayso learning flow", nodes: ["Onboarding", "Scenarios", "Feedback", "Progress", "A11y Audit"], gate: 4 },
+    details: [
+      "Built interactive communication coaching flows with accessible semantic markup and responsive layout.",
+      "Audited with DesignLens Pro at 99/100 (distinctive) with 1% slop probability and 0 critical findings.",
+      "Private repository; architecture walkthrough available on request.",
     ],
   },
   {
     id: "prezzreali",
     title: "PrezzReali.mt retail intelligence",
-    when: "2024 · Distributed scraping",
-    text: "Automated price monitoring across Maltese shops, so shoppers compare real shelf prices.",
-    stack: "Node.js, Puppeteer, PostgreSQL, Redis",
+    when: "2024 · Price intelligence engine",
+    text: "Automated price monitoring across Maltese retail portals so shoppers compare real shelf prices.",
+    stack: "Python, PostgreSQL, Redis, Distributed workers",
     schematic: { title: "PrezzReali data path", nodes: ["Retail portals", "Session pool", "Workers", "Consensus", "PostgreSQL"], gate: 3 },
     details: [
-      "Rotating session pools keep scraping reliable against anti-bot measures.",
-      "Distributed workers collect prices in parallel across portals.",
-      "A consensus check verifies each price before it is published.",
+      "Rotating session pools keep monitoring reliable across Maltese retail portals.",
+      "Distributed scraping workers collect prices in parallel.",
+      "Consensus validation workers verify each price before publication.",
     ],
     link: { href: "https://prezzreali.mt", label: "Visit prezzreali.mt" },
+  },
+  {
+    id: "telemetry-gateway",
+    title: "DotNet MQTT telemetry & integration gateway",
+    when: "2026 · Open-source C#/.NET reference",
+    text: "ASP.NET Core telemetry ingestion and enterprise integration gateway with idempotent message handling, per-site isolation, threshold alert triage, and atomic MFT outbox exports.",
+    stack: "C# / .NET, ASP.NET Core, xUnit, Docker, GitHub Actions CI",
+    schematic: { title: "Gateway ingestion path", nodes: ["MQTT / API", "Idempotency", "Alert triage", "Tenant store", "Atomic MFT"], gate: 1 },
+    details: [
+      "Idempotent ingestion suppresses duplicate deliveries from at-least-once MQTT, ESB, and webhook retries.",
+      "Consecutive-breach alert evaluation suppresses transient sensor spikes and enforces strict per-site tenant isolation.",
+      "Atomic managed file transfer (MFT) outbox writer produces temporary-renamed batch files with SHA-256 checksum manifests.",
+    ],
+    link: { href: "https://github.com/SaadLamkadam/dotnet-mqtt-telemetry-gateway", label: "View C#/.NET repository" },
   },
 ];
 
 const EXPERIENCE = [
   {
-    years: "2023–25",
-    role: "Full-stack developer & IoT engineer",
-    org: "Sens Innovation Ltd / Llobeno Ltd · Gżira",
-    text: "Ran IoT energy pipelines 24/7 across hotel sites. Stack: ASP.NET, SQL Server and REST APIs. Led the EU-funded REACH project: backend design, schema and live sensor data under GDPR.",
+    years: "Sep 2025 to Current",
+    role: "Full-stack and systems engineer (independent projects)",
+    org: "Independent Engineering and Systems Architecture · Gzira",
+    text: "Engineered distributed simulation pipelines, guardrails, and regression test suites. Built ClawQuant (over 140 strategies tested, 26 in graveyard, paper simulation only, no profit claims) and Sayso (social skill mentor, 99/100 DesignLens score).",
   },
   {
-    years: "2022–23",
-    role: "Digital developer & automation specialist",
+    years: "June 2023 to Sep 2025",
+    role: "Full-stack developer and IoT engineer",
+    org: "SENS Innovation Ltd / Llobeno Ltd · Gzira",
+    text: "Engineered 24/7 telemetry with ASP.NET Core, SQL Server, and MQTT brokers; automated alerting cut manual triage by 75% and downtime by 28%. Led EU-funded REACH backend architecture and managed Azure infrastructure, VMs, IIS, and per-site security isolation.",
+  },
+  {
+    years: "Jan to Dec 2022",
+    role: "Digital developer and automation specialist",
     org: "Office of the Prime Minister, Servizz.gov · Valletta",
-    text: "Built citizen services across Malta and Gozo. Automated approvals with Power Automate and Power Apps. Worked with Treasury (CFR) and MITA on auditable data fixes.",
+    text: "Cut processing delays by 30% across Malta and Gozo with citizen-facing digital services and automated workflows using Power Automate and Power Apps. Partnered with CFR and MITA on audit rollback routines.",
   },
   {
-    years: "2020–21",
-    role: "Full-stack software engineer",
-    org: "Avantech Software Ltd (Canon) · San Ġwann",
-    text: "Built C# and .NET Web API apps for banks and wealth clients. Integrated the Identity Malta Public Registry through the Therefore API.",
+    years: "Nov 2020 to Jan 2022",
+    role: "Junior full-stack software engineer",
+    org: "Avantech Software Ltd (Canon) · San Gwann",
+    text: "Built document and workflow modules using C#, .NET Web API, and AngularJS integrated with the Therefore API. Delivered automated registry workflows for Identity Malta and banking clients.",
   },
   {
-    years: "2019–20",
-    role: "Full-stack developer",
-    org: "Metallform Malta Ltd · Ħal Far",
-    text: "Built medical-device QA software and internal portals in C# and WinForms. Automated payroll printing for 1,400+ staff across three warehouses.",
+    years: "Apr 2019 to Nov 2020",
+    role: "Junior full-stack developer",
+    org: "Metallform Malta Ltd · Hal Far",
+    text: "Served 1,400+ employees across 3 warehouses with automated payroll check printing and medical device QA monitoring portals using C#, ASP.NET, and WinForms.",
   },
 ];
 
 const CERTIFICATIONS = [
-  { name: "IBM AI Developer & Data Science Professional", detail: "Machine-learning pipelines, neural networks and generative AI. 2024." },
-  { name: "Google Project Management Professional", detail: "6 ECTS equivalent, Agile/Scrum and governance. Coursera 2024." },
-  { name: "Google IT Support Professional Certificate", detail: "240 hours, Linux administration and networking. 2024." },
-  { name: "Microsoft Power Platform & RPA Automation", detail: "Accredited CPE: Power Apps, Power Automate cloud and desktop RPA. KPMG Academy." },
-  { name: "GDPR for Data Protection Officers", detail: "MQF Level 4 (1 ECTS). Jobsplus / MFHEA, 2024." },
-  { name: "Maltese Language & Culture Integration", detail: "Distinction (85%). University of Malta / Ministry for Justice." },
+  { name: "Google Project Management Professional Certificate", detail: "6 ECTS equivalent. Google / Coursera, May 2024." },
+  { name: "IBM AI Developer and Data Science Professional Certificate", detail: "IBM / Coursera, April 2024." },
+  { name: "GDPR for the Data Protection Officer", detail: "MQF Level 4, 1 ECTS. Jobsplus / MFHEA, January 2024." },
+  { name: "Microsoft Power Platform: Power Apps and Power Automate", detail: "KPMG Learning Academy, July 2022 (historical certification, not current primary focus)." },
+  { name: "VET Award in Front-End Web Development", detail: "MQF / EQF Level 5. ICE Malta, 2022." },
 ];
 
 const FACTS = [
-  { term: "Work rights", value: "EU family member, unrestricted EU/EEA work rights." },
-  { term: "Languages", value: "English (C2), Italian (B2), Maltese (B1), French and Arabic (native)." },
-  { term: "Primary stack", value: "Python, C# / .NET, TypeScript, FastAPI, PostgreSQL, Docker." },
-  { term: "Education", value: "BSc Software Development in progress, UoPeople · 91/180 ECTS, MCAST." },
+  { term: "Work rights", value: "Unrestricted EU/EEA right to work (no visa or permit sponsorship required)." },
+  { term: "Languages", value: "Arabic (mother tongue), English (C2), French (C2), Italian (B1, B2 reading), Maltese (B1)." },
+  { term: "Primary stack", value: "C# / .NET, ASP.NET Core, Python, FastAPI, SQL Server, PostgreSQL, Azure, GCP, MQTT, Docker." },
+  { term: "Education", value: "Degree in progress at University of the People (UoPeople). MCAST BSc (Hons) Software Development, 91 of 180 ECTS (2018 to 2022). ICE Malta Level 5 (2022)." },
 ];
 
 const NAV_SECTIONS = [
@@ -91,17 +124,20 @@ const NAV_SECTIONS = [
 ];
 
 const STACK = [
-  "Python 3.12",
   "C# / .NET",
-  "TypeScript",
-  "FastAPI",
   "ASP.NET Core",
+  "REST APIs",
   "SQL Server",
+  "Python",
+  "FastAPI",
   "PostgreSQL",
+  "Microsoft Azure",
+  "GCP",
+  "MQTT",
   "Docker",
-  "Power Automate",
-  "GDPR",
-  "Bybit UTA",
+  "Git",
+  "Linux",
+  "CI/CD",
 ];
 
 function SectionHead({ children, id }: { children: React.ReactNode; id: string }) {
@@ -130,8 +166,9 @@ export default function Home() {
               Hello, I’m Saad Lamkadam.
             </h1>
             <p className={styles.statement} data-anim="hero">
-              Senior full-stack and IoT engineer in Gżira, Malta. Seven years building backends that cannot stop:
-              hotel energy telemetry, government workflows and a 24/7 trading engine.
+              Senior full-stack and IoT engineer in Gzira, Malta. Building and securing hosted telemetry platforms,
+              citizen-facing digital services, and document and workflow systems with C#/.NET, Python, Azure, and MQTT.
+              Certified by Google and IBM; degree in progress at UoPeople.
             </p>
             <div className={styles.actions} data-anim="hero">
               <a href="#contact" className={styles.primary} data-anim="magnetic">
@@ -188,15 +225,16 @@ export default function Home() {
 
           <article className={styles.featureRow} data-anim="reveal">
             <div className={styles.featureCopy}>
-              <h3 className={styles.featureTitle}>ClawQuant trade execution engine</h3>
-              <p className={styles.when}>2024 – present · Algorithmic trading and risk</p>
+              <h3 className={styles.featureTitle}>ClawQuant paper risk engine</h3>
+              <p className={styles.when}>2024 to present · Paper-trading simulation only, no profit claims</p>
               <p className={styles.workText}>
-                A 24/7 engine for crypto perpetuals. Deterministic circuit breakers, strict drawdown stops and
-                sub-second dispatch. Every order passes a risk gate before it reaches the exchange.
+                An event-driven paper-trading simulation and risk engine on GCP Cloud Run. Evaluates over 140 candidate
+                strategies with 26 retired in a documented strategy graveyard, deterministic drawdown circuit breakers,
+                and automated Telegram/Discord risk alerting. Private repository.
               </p>
-              <p className={styles.stack}>Python 3.12, FastAPI, AsyncIO, Docker, Bybit UTA</p>
-              <a href="https://github.com/SaadLamkadam" target="_blank" rel="noopener noreferrer" className={styles.darkLink}>
-                GitHub profile
+              <p className={styles.stack}>Python, FastAPI, Docker, GCP Cloud Run</p>
+              <a href="/systems/clawquant" className={styles.darkLink}>
+                Read ClawQuant dossier
                 <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             </div>
@@ -218,7 +256,7 @@ export default function Home() {
               Backends that cannot stop. Built to be measured, not a demo.
             </span>
           </blockquote>
-          <figcaption>— Saad Lamkadam</figcaption>
+          <figcaption>Saad Lamkadam</figcaption>
         </figure>
 
         {/* 4b. Stack marquee — a continuous band of the tools used in production. */}
@@ -244,7 +282,7 @@ export default function Home() {
             >
               <span className={styles.takeAwayValue}>CV</span>
               <span className={styles.takeAwayLabel}>
-                Download the one-page PDF, with the same metrics and dates.
+                Download the official Europass PDF, with the same verified metrics and dates.
               </span>
             </a>
             <a
@@ -255,13 +293,13 @@ export default function Home() {
             >
               <span className={styles.takeAwayValue}>GitHub</span>
               <span className={styles.takeAwayLabel}>
-                Public repositories and the ClawQuant open-source slice.
+                Public repositories on github.com/SaadLamkadam.
               </span>
             </a>
             <a href="#contact" className={styles.takeAwayLink}>
               <span className={styles.takeAwayValue}>Contact</span>
               <span className={styles.takeAwayLabel}>
-                Email or call. I reply within two working days.
+                Email saad.lamkadam@gmail.com. Replies within two working days.
               </span>
             </a>
           </div>
@@ -269,7 +307,7 @@ export default function Home() {
 
         {/* 6. Experience + credentials. */}
         <section id="experience" className={styles.experience} aria-labelledby="exp-title">
-          <SectionHead id="exp-title">Seven years, four teams</SectionHead>
+          <SectionHead id="exp-title">Since 2019, five chapters</SectionHead>
           <ol className={styles.ledgerList} data-anim="reveal">
             {EXPERIENCE.map((e) => (
               <li key={e.years} className={styles.expRow}>
@@ -319,9 +357,6 @@ export default function Home() {
             <a href="mailto:saad.lamkadam@gmail.com" className={styles.primary} data-anim="magnetic">
               Get in touch
             </a>
-            <a href="tel:+35699971955" className={styles.secondary}>
-              Call +356 9997 1955
-            </a>
           </div>
           <ul className={styles.contactLinks}>
             <li>
@@ -330,7 +365,7 @@ export default function Home() {
               </a>
             </li>
             <li>
-              <a href="https://credly.com/users/saad-lamkadam" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.credly.com/users/saad-lamkadam" target="_blank" rel="noopener noreferrer">
                 Credly
               </a>
             </li>

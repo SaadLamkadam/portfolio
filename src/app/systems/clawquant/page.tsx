@@ -6,9 +6,9 @@ import { ArrowLeft, ExternalLink, ShieldCheck, Cpu, Terminal, GitBranch } from "
 import styles from "./dossier.module.css";
 
 export const metadata = {
-  title: "ClawQuant Trade Engine Dossier — Saad Lamkadam",
+  title: "ClawQuant Paper Risk Engine Dossier | Saad Lamkadam",
   description:
-    "Architectural deep-dive: 24/7 deterministic trade execution engine, circuit breakers, and sub-second signal dispatch on Bybit UTA.",
+    "Architectural deep dive: paper-trading simulation and risk engine with over 140 strategies evaluated, 26 documented in a strategy graveyard, and deterministic drawdown guardrails.",
 };
 
 export default function ClawQuantDossier() {
@@ -25,13 +25,14 @@ export default function ClawQuantDossier() {
 
           <header className={styles.header}>
             <div className={styles.badgeRow}>
-              <span className={styles.badge}>PRODUCTION SYSTEM · SPECIFICATION</span>
-              <span className={styles.badgeDate}>2024 — PRESENT</span>
+              <span className={styles.badge}>PAPER SIMULATION ONLY · NO PROFIT CLAIMS</span>
+              <span className={styles.badgeDate}>2024 TO PRESENT</span>
             </div>
-            <h1 className={styles.title}>ClawQuant Trade Execution Engine</h1>
+            <h1 className={styles.title}>ClawQuant Paper Risk Engine</h1>
             <p className={styles.lead}>
-              24/7 autonomous high-frequency trade execution engine featuring deterministic circuit breakers,
-              strict maximum drawdown stops, and sub-second signal dispatch across crypto perpetuals on Bybit UTA.
+              Event-driven paper-trading simulation and risk engine built on Python, FastAPI, Docker, and GCP Cloud Run.
+              Evaluated over 140 candidate strategies with 26 retired in a documented strategy graveyard, guarded by
+              deterministic maximum-drawdown circuit breakers and automated alerting. Private repository; paper simulation only, no profit claims.
             </p>
           </header>
 
@@ -42,7 +43,7 @@ export default function ClawQuantDossier() {
             </h2>
             <div className={styles.schematicWrapper}>
               <Schematic
-                nodes={["Tick Stream", "Signal Eval", "Risk Gate (E1)", "Order Router", "Exchange UTA"]}
+                nodes={["Tick Stream", "Signal Eval", "Risk Gate (E1)", "Order Router", "Paper Fill Sim"]}
                 gate={2}
                 title="ClawQuant Deterministic Execution Path"
               />
@@ -57,8 +58,7 @@ export default function ClawQuantDossier() {
               </h3>
               <p className={styles.cardText}>
                 Every order intent must pass through an immutable pre-trade gate. If equity drawdown breaches
-                3.5% or bid/ask spread exceeds 12 bps, the hardware circuit breaker immediately halts execution
-                and initiates atomic hedges.
+                3.5% or bid/ask spread exceeds 12 bps, the deterministic circuit breaker immediately halts simulated order routing.
               </p>
             </div>
 
